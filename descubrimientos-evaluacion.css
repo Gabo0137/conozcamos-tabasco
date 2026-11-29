@@ -232,3 +232,6 @@ body[data-module="descubrimientos"]:has(.flute-assessment-stage:not([hidden])) #
     .flute-assessment-stage .eval-mouthpiece { left: 32px; width: 50px; height: 32px; }
     .flute-assessment-stage .eval-tube { width: 44px; height: 204px; }
 }
+
+/* Estado seleccionado de los orificios: café, como la perforación del carrizo. */
+.flute-assessment-stage .eval-tube button.is-covered { background: #6b3f22; border-color: #d6a24a; box-shadow: 0 0 0 2px #a86f2d, 0 0 8px rgba(107,63,34,.45); }
