@@ -171,7 +171,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 playerVars: { autoplay: 1, controls: 1, rel: 0, modestbranding: 1, playsinline: 1 },
                 events: {
                     onReady: event => event.target.playVideo(),
-                    onStateChange: event => { if (event.data === YT.PlayerState.ENDED) finishWelcomeVideo(); }
+                    onStateChange: event => { if (event.data === YT.PlayerState.ENDED) finishWelcomeVideo(); },
+                    onError: () => finishWelcomeVideo()
                 }
             });
         } else {
@@ -180,7 +181,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     btnExplorar?.addEventListener('click', () => { void openWelcomeVideo(); });
-    welcomeVideoDialog?.addEventListener('cancel', event => { event.preventDefault(); });
+    welcomeVideoDialog?.addEventListener('cancel', event => {
+        event.preventDefault();
+        finishWelcomeVideo();
+    });
     welcomeVideoDialog?.addEventListener('close', () => document.body.classList.remove('welcome-video-open'));
 
     btnIniciarRecorrido?.addEventListener('click', event => {
