@@ -143,3 +143,12 @@ body[data-module="descubrimientos"] .discovery-evaluation { grid-template-rows: 
     .discovery-stage[data-eval-stage="5"] .rhythm-evaluation { display: flex; width: min(100%, 420px); flex-direction: column; gap: 8px; }
     .discovery-stage[data-eval-stage="5"] .rhythm-evaluation img { width: 190px; height: 112px; }
 }
+
+/* Contraste y posición estable de los controles en las siete actividades. */
+.discovery-stage > p:not(.discovery-kicker), .discovery-stage .eval-flute-status, .discovery-stage .eval-flute-status span, .discovery-stage .eval-flute-status small, .discovery-stage .rhythm-counter { color: #123d35; font-weight: 600; }
+.discovery-stage .eval-flute-status small { opacity: .92; }
+.discovery-eval-footer { display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center; justify-content: stretch; gap: 12px; }
+.discovery-eval-footer #discoveryAttemptStatus { min-width: 0; min-height: 22px; color: #123d35; font-weight: 600; line-height: 1.25; text-align: left; }
+.discovery-eval-footer .discovery-check { width: 156px; min-width: 156px; justify-self: end; }
+.discovery-eval-footer .rhythm-retry { width: 132px; min-width: 132px; justify-self: end; }
+@media(max-width:760px){.discovery-eval-footer{grid-template-columns:minmax(0,1fr) auto auto;gap:6px}.discovery-eval-footer #discoveryAttemptStatus{font-size:.66rem}.discovery-eval-footer .discovery-check{width:118px;min-width:118px}.discovery-eval-footer .rhythm-retry{width:102px;min-width:102px;padding:7px 8px;font-size:.7rem}}
