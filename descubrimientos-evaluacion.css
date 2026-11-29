@@ -189,3 +189,46 @@ body[data-module="descubrimientos"] .discovery-evaluation { grid-template-rows: 
 .flute-assessment-legend { display: flex; flex-wrap: wrap; gap: 12px 18px; margin-top: 18px; color: #123d35; font-size: .85rem; font-weight: 700; }
 .flute-assessment-legend span { display: inline-flex; align-items: center; gap: 7px; }.flute-assessment-legend i { width: 16px; height: 16px; border-radius: 50%; background: #123d35; }.flute-assessment-legend .legend-covered { background: #f4c453; border: 2px solid #c99c25; }
 @media(max-width:760px){.flute-assessment-layout{grid-template-columns:1fr;gap:10px}.flute-assessment-info{text-align:center}.flute-assessment-legend{justify-content:center;margin-top:8px}.flute-assessment-note{max-width:calc(100vw - 72px);padding:8px 11px;gap:6px;font-size:.9rem;transform:translateX(-18px)}.flute-assessment-note strong{font-size:1.1rem}.flute-assessment-stage .eval-flute{transform:scale(.82);transform-origin:top center;margin-bottom:-48px}}
+
+/* Estructura estable de Notas musicales: encabezado, dos columnas y pie. */
+body[data-module="descubrimientos"]:has(.flute-assessment-stage:not([hidden])) .discovery-stage-wrap {
+    display: grid;
+    grid-template-columns: clamp(42px, 6vw, 72px) minmax(0, 1fr) clamp(42px, 6vw, 72px);
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-items: stretch;
+    column-gap: 10px;
+    padding: 10px clamp(18px, 4vw, 56px);
+}
+body[data-module="descubrimientos"]:has(.flute-assessment-stage:not([hidden])) .discovery-stages { grid-column: 2; grid-row: 1; width: 100%; }
+body[data-module="descubrimientos"]:has(.flute-assessment-stage:not([hidden])) .discovery-prev { grid-column: 1; grid-row: 1; left: auto; align-self: center; }
+body[data-module="descubrimientos"]:has(.flute-assessment-stage:not([hidden])) .discovery-next { grid-column: 3; grid-row: 1; right: auto; align-self: center; }
+body[data-module="descubrimientos"]:has(.flute-assessment-stage:not([hidden])) .discovery-eval-footer { grid-column: 2; grid-row: 2; width: 100%; min-height: 50px; padding: 8px 0 0; }
+.flute-assessment-stage { grid-template-rows: auto auto minmax(0, 1fr); gap: clamp(8px, 1.2vh, 14px); padding: clamp(18px, 3vh, 30px) clamp(20px, 3vw, 38px) 10px; }
+.flute-assessment-layout { display: grid; width: min(100%, 860px); min-height: 0; grid-template-columns: minmax(180px, .8fr) minmax(280px, 1.2fr); align-self: stretch !important; align-items: center; column-gap: clamp(24px, 5vw, 66px); }
+.flute-assessment-visual { display: flex; min-width: 0; min-height: 0; align-items: center; justify-content: center; }
+.flute-assessment-info { display: flex; min-width: 0; align-self: center; align-items: flex-start; flex-direction: column; justify-content: center; color: #123d35; text-align: left; }
+.flute-assessment-note { align-self: flex-start; max-width: 100%; margin: 0 0 18px; padding: 8px 14px; transform: none; font-size: clamp(.88rem, 1.2vw, 1rem); }
+.flute-assessment-note strong { font-size: clamp(1.05rem, 1.6vw, 1.3rem); }
+.flute-assessment-info > strong { margin-bottom: 8px; color: #123d35; font-size: clamp(1.05rem, 1.6vw, 1.25rem); }
+.flute-assessment-info p { max-width: 330px; color: #123d35; line-height: 1.35; }
+.flute-assessment-legend { margin-top: 14px; }
+.flute-assessment-stage .eval-flute { width: 130px; height: 270px; padding-top: 34px; transform: none; margin-bottom: 0; }
+.flute-assessment-stage .eval-mouthpiece { left: 38px; width: 54px; height: 36px; }
+.flute-assessment-stage .eval-tube { width: 48px; height: 230px; }
+.flute-assessment-stage .discovery-eval-footer { position: static; }
+body[data-module="descubrimientos"]:has(.flute-assessment-stage:not([hidden])) #rhythmRetry { display: none; }
+body[data-module="descubrimientos"]:has(.flute-assessment-stage:not([hidden])) #discoveryAttemptStatus { color: #123d35; }
+@media(max-width:760px){
+    body[data-module="descubrimientos"]:has(.flute-assessment-stage:not([hidden])) .discovery-stage-wrap { grid-template-columns: 34px minmax(0,1fr) 34px; column-gap: 6px; padding: 8px 8px; }
+    body[data-module="descubrimientos"]:has(.flute-assessment-stage:not([hidden])) .discovery-eval-footer { padding-top: 6px; }
+    .flute-assessment-stage { padding: 14px 10px 8px; }
+    .flute-assessment-layout { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+    .flute-assessment-visual { grid-row: 1; }
+    .flute-assessment-info { grid-row: 2; align-items: center; text-align: center; }
+    .flute-assessment-note { align-self: center; margin-bottom: 8px; max-width: 100%; transform: none; }
+    .flute-assessment-info p { max-width: 290px; }
+    .flute-assessment-legend { justify-content: center; margin-top: 8px; }
+    .flute-assessment-stage .eval-flute { width: 118px; height: 238px; padding-top: 31px; transform: none; margin-bottom: 0; }
+    .flute-assessment-stage .eval-mouthpiece { left: 32px; width: 50px; height: 32px; }
+    .flute-assessment-stage .eval-tube { width: 44px; height: 204px; }
+}
