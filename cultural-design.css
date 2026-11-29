@@ -566,8 +566,8 @@ body[data-module]{padding-top:80px}
 .instrument-match-card-shell .reinforcement-actions{margin-top:4px}
 .stage.is-flute-parts{padding-top:30px}
 .is-flute-parts .instrument-visual{aspect-ratio:1764/1000;margin-bottom:22px}
-.flute-embocadura{left:7%;top:78%}
-.flute-orificios{left:36%;top:54%}
+.flute-embocadura{left:36%;top:54%}
+.flute-orificios{left:7%;top:78%}
 .flute-carrizo{left:68%;top:34%}
 .flute-boquilla{left:95%;top:8%}
 .stage.is-drum.is-parts .instrument-visual{display:block;position:relative;width:min(100%,340px);aspect-ratio:639/416;margin:0 auto 16px}
