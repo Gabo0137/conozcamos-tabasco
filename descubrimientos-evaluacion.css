@@ -155,7 +155,8 @@ body[data-module="descubrimientos"] .discovery-evaluation { grid-template-rows: 
 
 /* Distribución y estados de la actividad Notas musicales. */
 .discovery-stage[data-eval-stage="3"] .flute-evaluation { display: grid; width: min(100%, 820px); grid-template-columns: minmax(250px, .95fr) minmax(220px, .8fr); align-items: center; justify-content: center; gap: 20px 42px; }
-.discovery-stage[data-eval-stage="3"] .eval-flute-area { grid-column: 1; grid-row: 1; align-items: center; gap: 10px; }
+.discovery-stage[data-eval-stage="3"] .flute-evaluation { align-self: stretch; min-height: 0; }
+.discovery-stage[data-eval-stage="3"] .eval-flute-area { grid-column: 1; grid-row: 1; align-self: center; align-items: center; justify-content: flex-start; gap: 10px; min-height: 0; }
 .discovery-stage[data-eval-stage="3"] .eval-flute-area > strong { display: inline-flex; min-width: 190px; justify-content: center; padding: 8px 16px; border: 2px solid #f2c557; border-radius: 12px; background: rgba(242,197,87,.28); color: #123d35; font-size: clamp(.9rem,1.3vw,1.08rem); }
 .discovery-stage[data-eval-stage="3"] .eval-flute-status { grid-column: 2; grid-row: 1; align-self: center; color: #123d35; }
 .discovery-stage[data-eval-stage="3"] .eval-flute-status > span, .discovery-stage[data-eval-stage="3"] .eval-flute-status > small { color: #123d35; }
