@@ -237,3 +237,5 @@ body[data-module="descubrimientos"]:has(.flute-assessment-stage:not([hidden])) #
 .flute-assessment-stage .eval-tube button.is-covered,
 .flute-assessment-stage .eval-tube button.is-covered:hover,
 .flute-assessment-stage .eval-tube button.is-covered:focus { background: #6b3f22 !important; border: 3px solid #6b3f22 !important; box-shadow: 0 0 0 2px #a86f2d, 0 0 8px rgba(107,63,34,.45) !important; }
+.flute-assessment-stage .eval-tube button:hover { outline: 3px solid #fff4dc; outline-offset: 3px; }
+.flute-assessment-stage .eval-tube button:active { outline-color: #f2c557; transform: translateX(-50%) scale(.94); }
