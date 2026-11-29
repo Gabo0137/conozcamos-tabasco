@@ -596,6 +596,14 @@ button {
     text-shadow: 0 12px 30px rgba(3,31,29,.28);
 }
 
+.hero-welcome-visual img {
+    display: block;
+    width: min(88%, 330px);
+    height: min(88%, 300px);
+    object-fit: contain;
+    filter: drop-shadow(0 14px 16px rgba(3, 31, 29, .3));
+}
+
 .welcome-video-dialog {
     width: min(92vw, 960px);
     max-width: 960px;
@@ -618,6 +626,7 @@ body.welcome-video-open { overflow: hidden; }
 
 @media (max-width: 700px) {
     .hero-welcome-visual { width: min(100%, 280px); height: 220px; min-height: 220px; font-size: 7rem; }
+    .hero-welcome-visual img { width: 86%; height: 86%; }
     .welcome-video-dialog { width: calc(100vw - 24px); border-radius: 18px; }
     .welcome-video-shell { padding: 18px 12px 12px; }
     .welcome-video-shell h2 { padding-inline: 38px; }
