@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="recorrido.css">
     <script src="recorrido.js" defer></script>
     <link rel="stylesheet" href="cultural-design.css">
+    <link rel="stylesheet" href="descubrimientos-evaluacion.css">
 </head>
 <body data-module="descubrimientos">
     <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -22,16 +23,102 @@
         </div>
     </header>
     <main class="experience" id="contenido">
-        <section class="course-completion" aria-labelledby="completion-title">
-            <div class="completion-seal" aria-hidden="true">★</div>
-            <span class="eyebrow">Conozcamos Tabasco</span>
-            <h1 id="completion-title">¡Curso culminado!</h1>
-            <p class="completion-lead">Has completado este recorrido de aprendizaje y ahora conoces un poco más sobre la riqueza cultural y musical de Tabasco.</p>
-            <div class="completion-divider" aria-hidden="true"></div>
-            <p class="completion-note">Gracias por descubrir nuestras raíces, escuchar sus sonidos y valorar la tradición de los tamborileros.</p>
-            <p class="completion-signature">Con orgullo por nuestra cultura</p>
+        <section class="discovery-evaluation" id="discoveryEvaluation" aria-label="Evaluación final" hidden>
+            <div class="discovery-progress" id="discoveryProgress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progreso de la evaluación">
+                <div class="discovery-progress-track" aria-hidden="true"><span id="discoveryProgressFill"></span></div>
+                <ol>
+                    <li class="is-current" data-eval-step="0"><span>1</span><small>Instrumentos</small></li>
+                    <li data-eval-step="1"><span>2</span><small>Patrimonio</small></li>
+                    <li data-eval-step="2"><span>3</span><small>Materiales</small></li>
+                    <li data-eval-step="3"><span>4</span><small>Notas</small></li>
+                    <li data-eval-step="4"><span>5</span><small>Zapateado</small></li>
+                    <li data-eval-step="5"><span>6</span><small>Valceo</small></li>
+                </ol>
+            </div>
+            <div class="discovery-stage-wrap">
+                <button class="discovery-nav discovery-prev" id="discoveryPrev" type="button" aria-label="Actividad anterior">‹</button>
+                <div class="discovery-stages">
+                    <section class="discovery-stage is-active" data-eval-stage="0" aria-labelledby="evalTitle0">
+                        <p class="discovery-kicker">Actividad 1 de 6</p><h2 id="evalTitle0">Los tamborileros</h2>
+                        <p>Selecciona la agrupación tradicional de tamborileros de Tabasco.</p>
+                        <div class="visual-options" data-answer-group="instruments">
+                            <button type="button" data-value="wrong"><img src="Guitarra clásica de madera miel.webp" alt="Guitarra y violín"><span>Guitarra y violín</span></button>
+                            <button type="button" data-value="correct"><img src="Flauta.webp" alt="Flauta de carrizo y tambores"><span>Flauta de carrizo y tambores</span></button>
+                            <button type="button" data-value="wrong"><img src="marimba.png" alt="Marimba y trompeta"><span>Marimba y trompeta</span></button>
+                        </div>
+                    </section>
+
+                    <section class="discovery-stage" data-eval-stage="1" aria-labelledby="evalTitle1" hidden>
+                        <p class="discovery-kicker">Actividad 2 de 6</p><h2 id="evalTitle1">Patrimonio cultural</h2>
+                        <p>¿Por qué es importante preservar la música de los tamborileros?</p>
+                        <div class="choice-list" data-answer-group="heritage">
+                            <button type="button" data-value="wrong">Porque solo sirve para acompañar fiestas.</button>
+                            <button type="button" data-value="correct">Porque forma parte de la identidad y las tradiciones culturales de Tabasco.</button>
+                            <button type="button" data-value="wrong">Porque reemplaza a todos los instrumentos modernos.</button>
+                        </div>
+                    </section>
+
+                    <section class="discovery-stage" data-eval-stage="2" aria-labelledby="evalTitle2" hidden>
+                        <p class="discovery-kicker">Actividad 3 de 6</p><h2 id="evalTitle2">Materiales de los instrumentos</h2>
+                        <p>Arrastra cada material hacia el instrumento que corresponde.</p>
+                        <div class="materials-board">
+                            <div class="material-bank" aria-label="Materiales para relacionar">
+                                <button class="material-chip" draggable="true" data-material="carrizo">Carrizo</button>
+                                <button class="material-chip" draggable="true" data-material="cera">Cera de abeja</button>
+                                <button class="material-chip" draggable="true" data-material="cedro">Madera de cedro</button>
+                                <button class="material-chip" draggable="true" data-material="piel">Piel de venado</button>
+                            </div>
+                            <div class="material-targets">
+                                <div class="material-target" data-instrument="flauta"><img src="Carrizo Cera.png" alt="Flauta de carrizo"><strong>Flauta</strong><span>Coloca aquí sus materiales</span></div>
+                                <div class="material-target" data-instrument="tambor"><img src="material_Tambor.png" alt="Tambor tradicional"><strong>Tambor</strong><span>Coloca aquí sus materiales</span></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="discovery-stage" data-eval-stage="3" aria-labelledby="evalTitle3" hidden>
+                        <p class="discovery-kicker">Actividad 4 de 6</p><h2 id="evalTitle3">Notas musicales</h2>
+                        <p>Construye la nota solicitada tapando o destapando los orificios.</p>
+                        <div class="flute-evaluation">
+                            <div class="eval-flute-area"><strong>Nota a construir: LA</strong><div class="eval-flute" role="group" aria-label="Orificios de la flauta para construir LA"><div class="eval-mouthpiece"></div><div class="eval-tube"><button type="button" data-hole="thumb" aria-label="Orificio posterior"></button><button type="button" data-hole="0" aria-label="Orificio 1"></button><button type="button" data-hole="1" aria-label="Orificio 2"></button><button type="button" data-hole="2" aria-label="Orificio 3"></button><button type="button" data-hole="3" aria-label="Orificio 4"></button><button type="button" data-hole="4" aria-label="Orificio 5"></button><button type="button" data-hole="5" aria-label="Orificio 6"></button></div></div></div>
+                            <div class="eval-flute-status"><span>Orificios interactivos</span><small>La digitación no se muestra durante la evaluación.</small></div>
+                        </div>
+                    </section>
+
+                    <section class="discovery-stage" data-eval-stage="4" aria-labelledby="evalTitle4" hidden>
+                        <p class="discovery-kicker">Actividad 5 de 6</p><h2 id="evalTitle4">Toque zapateado</h2>
+                        <p>Identifica la secuencia correcta del zapateado.</p>
+                        <div class="sequence-options" data-answer-group="zapateado">
+                            <button type="button" data-value="wrong">D – I – D | D – I – I | D – I – D – I – D – I</button>
+                            <button type="button" data-value="correct">D – I – I | D – I – I | D – I – D – I – D – I</button>
+                            <button type="button" data-value="wrong">I – D – I | D – D – I | I – D – I – D – I – D</button>
+                            <button type="button" data-value="wrong">D – D – I | I – D – I | D – I – I – D – D – I</button>
+                        </div>
+                    </section>
+
+                    <section class="discovery-stage" data-eval-stage="5" aria-labelledby="evalTitle5" hidden>
+                        <p class="discovery-kicker">Actividad 6 de 6</p><h2 id="evalTitle5">Toque valceo</h2>
+                        <p>Ejecuta los 12 golpes del valceo con las manos indicadas.</p>
+                        <div class="rhythm-evaluation">
+                            <img src="TamborToque-tambor-nuevo.png" alt="Tambor tradicional">
+                            <div class="rhythm-counter" id="evalRhythmCounter">0 de 12 golpes</div>
+                            <div class="rhythm-hands"><button type="button" data-rhythm-hand="D">D<small>Derecha</small></button><button type="button" data-rhythm-hand="I">I<small>Izquierda</small></button></div>
+                        </div>
+                    </section>
+                </div>
+                <button class="discovery-nav discovery-next" id="discoveryNext" type="button" aria-label="Actividad siguiente">›</button>
+            </div>
+            <div class="discovery-eval-footer"><span id="discoveryAttemptStatus">Selecciona una respuesta para continuar.</span><button id="discoveryCheck" type="button" class="discovery-check">Comprobar</button></div>
+        </section>
+
+        <section class="discovery-result" id="discoveryResult" hidden aria-labelledby="discoveryResultTitle">
+            <div class="discovery-result-card"><div class="discovery-result-copy"><p class="discovery-kicker">Evaluación final</p><h1 id="discoveryResultTitle"></h1><p id="discoveryResultText"></p><button id="discoveryRetry" type="button" class="discovery-primary">Reintentar evaluación</button></div></div>
+        </section>
+
+        <section class="discovery-final" id="discoveryFinal" hidden aria-labelledby="discoveryFinalTitle">
+            <div class="discovery-final-shell"><div class="discovery-final-copy"><p class="discovery-kicker">Recorrido completado</p><h1 id="discoveryFinalTitle">¡Felicidades, lo lograste!</h1><p>Has culminado tu recorrido por la tradición musical de los tamborileros de Tabasco. ¡Gracias por conocer, valorar y contribuir a preservar nuestra cultura!</p><div class="discovery-final-actions"><button id="getCertificate" type="button" class="discovery-secondary">Obtener certificado</button><button id="finishDiscovery" type="button" class="discovery-primary">Finalizar</button></div></div><div class="discovery-final-art"><img src="victoria.webp" alt="Personaje celebrando con un certificado"></div></div>
         </section>
     </main>
     <footer class="page-end">Conozcamos Tabasco · Explora a tu ritmo</footer>
+    <script src="descubrimientos-evaluacion.js" defer></script>
 </body>
 </html>

@@ -21,9 +21,6 @@
             <button class="toolbar-back" id="btnBack" aria-label="Volver a sonidos">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>
             </button>
-            <button class="toolbar-menu" id="btnMenu" aria-label="Volver al menú de Ritmos">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-            </button>
             <div class="toolbar-center">
                 <div class="toolbar-module-badge">Módulo 03</div>
                 <h1 class="toolbar-title">Ritmos</h1>
@@ -44,32 +41,17 @@
                 </div>
             </div>
         </div>
-        <!-- Step indicators -->
-        <div class="toolbar-steps">
-            <div class="step active" data-step="1">
-                <div class="step-dot"></div>
-                <span>Intro</span>
-            </div>
-            <div class="step-line"></div>
-            <div class="step" data-step="2">
-                <div class="step-dot"></div>
-                <span>Partes</span>
-            </div>
-            <div class="step-line"></div>
-            <div class="step" data-step="3">
-                <div class="step-dot"></div>
-                <span>Simulador</span>
-            </div>
-            <div class="step-line"></div>
-            <div class="step" data-step="4">
-                <div class="step-dot"></div>
-                <span>Cultura</span>
-            </div>
-            <div class="step-line"></div>
-            <div class="step" data-step="5">
-                <div class="step-dot"></div>
-                <span>Ritmo</span>
-            </div>
+        <div class="module1-progress tambor-progress" id="tamborProgress" role="progressbar" aria-label="Progreso del módulo de tambor" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="module1-progress-track" aria-hidden="true"><span class="module1-progress-fill" id="tamborProgressFill"></span></div>
+            <ol class="module1-progress-steps" aria-label="Etapas del recorrido">
+                <li class="is-current" data-tambor-stage="0"><span class="module1-progress-dot">1</span><span class="module1-progress-name">Identifica los golpes</span></li>
+                <li data-tambor-stage="1"><span class="module1-progress-dot">2</span><span class="module1-progress-name">Aprende el zapateado</span></li>
+                <li data-tambor-stage="2"><span class="module1-progress-dot">3</span><span class="module1-progress-name">Simulación zapateado</span></li>
+                <li data-tambor-stage="3"><span class="module1-progress-dot">4</span><span class="module1-progress-name">Aprende el valceo</span></li>
+                <li data-tambor-stage="4"><span class="module1-progress-dot">5</span><span class="module1-progress-name">Simulación valceo</span></li>
+                <li data-tambor-stage="5"><span class="module1-progress-dot">6</span><span class="module1-progress-name">A prueba</span></li>
+                <li data-tambor-stage="6"><span class="module1-progress-dot">7</span><span class="module1-progress-name">Finalización</span></li>
+            </ol>
         </div>
     </nav>
 
@@ -88,34 +70,27 @@
             <span class="note note-10">♫</span>
         </div>
 
-        <!-- ===== Menú principal ===== -->
-        <section class="tambor-menu-section" id="tamborMenu" aria-labelledby="tamborMenuTitle">
-            <div class="section-container tambor-menu-container">
-                <div class="tambor-demo-heading">
-                    <h2 class="section-intro-title" id="tamborMenuTitle">Ritmos y práctica</h2>
-                    <p class="section-intro-desc">Elige una experiencia para comenzar.</p>
-                </div>
-                <div class="tambor-menu-grid">
-                    <button type="button" class="tambor-menu-card" data-open-view="zapateado">
-                        <span class="menu-card-copy"><span class="menu-card-title">Toque Zapateado</span></span>
-                        <span class="menu-card-visual menu-visual-drum"><img src="TamborToque-tambor-nuevo.png" alt=""></span>
-                    </button>
-                    <button type="button" class="tambor-menu-card" data-open-view="valceo">
-                        <span class="menu-card-copy"><span class="menu-card-title">Toque Valceo</span></span>
-                        <span class="menu-card-visual menu-visual-music"><img src="TamborToque-tambor-nuevo.png" alt=""></span>
-                    </button>
-                    <button type="button" class="tambor-menu-card" data-open-view="game">
-                        <span class="menu-card-copy"><span class="menu-card-title">A prueba</span></span><span class="menu-card-visual menu-visual-trophy"><img src="TamborToque-tambor-nuevo.png" alt=""></span>
-                    </button>
-                </div>
+        <div class="tambor-side-navigation" aria-label="Navegación del recorrido">
+            <button type="button" id="tamborPrevious" aria-label="Contenido anterior">&lt;</button>
+            <button type="button" id="tamborNext" aria-label="Contenido siguiente">&gt;</button>
+        </div>
+
+        <section class="tambor-journey-stage is-visible" data-tambor-stage-view="0" aria-labelledby="tamborStage0Title">
+            <div class="tambor-info-card">
+                <h2 id="tamborStage0Title">Identifica los golpes</h2>
+                <img src="Identifica los golpes.png" alt="Identificación de los golpes de la mano derecha e izquierda">
             </div>
-            <div class="tambor-menu-footer" aria-label="Mensaje cultural">
-                <p>Conozcamos Tabasco · Explora a tu ritmo</p>
+        </section>
+
+        <section class="tambor-journey-stage" data-tambor-stage-view="1" hidden aria-labelledby="tamborStage1Title">
+            <div class="tambor-info-card">
+                <h2 id="tamborStage1Title">Aprende el zapateado</h2>
+                <img src="Aprede el zapateado.png" alt="Regla de memorización del zapateado">
             </div>
         </section>
 
         <!-- ===== Demostración: Ritmo Zapateado ===== -->
-        <section class="content-section active tambor-demo-section tambor-view-section" id="tamborDemo" aria-label="Demostración del ritmo seleccionado">
+        <section class="tambor-journey-stage tambor-demo-section tambor-view-section is-visible" id="tamborDemo" data-tambor-stage-view="2" aria-label="Simulación del zapateado">
             <div class="section-container tambor-demo-container">
                 <div class="zapateado-card" data-rhythm="zapateado">
                     <h3 class="rhythm-card-title">Zapateado</h3>
@@ -141,7 +116,6 @@
                             <label><input type="radio" name="zapSpeed" value="slow"> Lento</label>
                             <label><input type="radio" name="zapSpeed" value="normal" checked> Normal</label>
                             <label><input type="radio" name="zapSpeed" value="fast"> Rápido</label>
-                            <label><input type="radio" name="zapSpeed" value="veryFast"> Muy rápido</label>
                         </fieldset>
                     </div>
                     <p class="demo-status" id="zapStatus" role="status" aria-live="polite">Listo para comenzar la demostración.</p>
@@ -149,8 +123,19 @@
             </div>
         </section>
 
-        <!-- ===== Minijuego: Toca el Tambor ===== -->
-        <section class="tambor-game-section tambor-view-section" id="tamborGame" aria-labelledby="tamborGameTitle">
+        <section class="tambor-journey-stage" data-tambor-stage-view="3" hidden aria-labelledby="tamborStage3Title">
+            <div class="tambor-info-card">
+                <h2 id="tamborStage3Title">Aprende el valceo</h2>
+                <img src="aprende el valceo.webp" alt="Regla de memorización del valceo">
+            </div>
+        </section>
+
+        <section class="tambor-journey-stage tambor-demo-section tambor-view-section" id="tamborValceo" data-tambor-stage-view="4" hidden aria-label="Simulación del valceo">
+            <div class="section-container tambor-demo-container" id="valceoDemoContainer"></div>
+        </section>
+
+        <!-- ===== A prueba: evaluación interactiva ===== -->
+        <section class="tambor-journey-stage tambor-game-section tambor-view-section" id="tamborGame" data-tambor-stage-view="5" hidden aria-labelledby="tamborGameTitle">
             <div class="section-container tambor-game-container">
                 <div class="tambor-demo-heading">
                     <h2 class="section-intro-title" id="tamborGameTitle">¡Toca el Tambor!</h2>
@@ -181,6 +166,23 @@
                             <div class="game-result-sequence" id="playedResult"></div>
                         </div>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tambor-journey-stage module-final-section" data-tambor-stage-view="6" hidden aria-labelledby="tamborFinalTitle">
+            <div class="module-final-shell">
+                <div class="module-final-copy">
+                    <p class="module-final-kicker">Recorrido completado</p>
+                    <h2 id="tamborFinalTitle">¡Felicidades, lo lograste!</h2>
+                    <p>Has culminado este recorrido musical. ¡Gracias por descubrir y acercarte a la música tradicional de los tamborileros de Tabasco!</p>
+                    <div class="module-final-actions">
+                        <button class="module-final-secondary" id="tamborViewContents" type="button">Ver contenidos</button>
+                        <button class="module-final-primary" id="tamborFinish" type="button">Finalizar</button>
+                    </div>
+                </div>
+                <div class="module-final-art">
+                    <img src="Niño sonriente con brazos abiertos.png" alt="Personaje celebrando">
                 </div>
             </div>
         </section>
@@ -397,7 +399,7 @@
     <canvas id="confettiCanvas"></canvas>
 
     <script src="ui-sounds.js"></script>
-    <script src="tambor-toque.js"></script>
+    <script src="tambor-toque.js?v=final-flow-20261128"></script>
 </body>
 
 </html>

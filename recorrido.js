@@ -93,6 +93,11 @@
   'use strict';
   const body = document.body;
   if (body.dataset.module !== 'sonidos') return;
+  const directMenu = new URLSearchParams(window.location.search).get('menu') === '1';
+  if (directMenu) {
+    window.requestAnimationFrame(() => document.getElementById('sound-options')?.scrollIntoView({ block: 'start' }));
+    return;
+  }
   body.classList.add('course-welcome-pending');
   const main = document.getElementById('contenido');
   if (!main) return;
@@ -1187,6 +1192,9 @@
   }
 
   if (module === 'descubrimientos') {
+    // La evaluación integradora tiene su propio controlador.
+    return;
+    /*
     const questions = [
       { label:'La tradición', title:'¿Qué historia contarías?', choices:['Solo la apariencia de los instrumentos','La de las personas que comparten sus saberes'], correct:1, hint:'Piensa en lo que hace que una tradición continúe entre las personas.', piece:'La tradición vive en quienes la comparten.' },
       { label:'Los instrumentos', title:'¿Qué material relacionas con la flauta?', choices:['Carrizo','Piel'], correct:0, hint:'Recuerda el tallo hueco que forma el cuerpo de la flauta.', piece:'El carrizo se transforma en un instrumento de viento.' },
@@ -1231,5 +1239,6 @@
     $('#restart-postcard').addEventListener('click', () => { state.pieces = []; state.discovered = state.discovered.filter(id => id !== module); persist(); status(); stage = 0; listened = false; render(); });
     $('#print-postcard').addEventListener('click', () => window.print());
     render();
+    */
   }
 })();

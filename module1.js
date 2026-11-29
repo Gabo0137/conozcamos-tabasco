@@ -1,5 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
     const btnBack = document.getElementById('btnBack');
+    const module1Progress = document.getElementById('module1Progress');
+    const module1ProgressFill = document.getElementById('module1ProgressFill');
+    const module1ProgressSteps = [...document.querySelectorAll('[data-progress-stage]')];
     const fluteNotesGrid = document.getElementById('fluteNotesGrid');
     const fluteNotesStatus = document.getElementById('fluteNotesStatus');
     const positionIntro = document.getElementById('sectionPositionIntro');
@@ -10,10 +13,34 @@ document.addEventListener('DOMContentLoaded', () => {
     const sequenceSection = document.getElementById('sectionSequence');
     const sequenceBack = document.getElementById('fluteSequenceBack');
     const sequenceNext = document.getElementById('fluteSequenceNext');
+    const numericSequenceSection = document.getElementById('sectionNumericSequence');
+    const numericSequenceBack = document.getElementById('numericSequenceBack');
+    const numericSequenceNext = document.getElementById('numericSequenceNext');
     const notePracticeSection = document.getElementById('sectionNotePractice');
     const notePracticeBack = document.getElementById('notePracticeBack');
+    const finalSection = document.getElementById('sectionFinal');
+    const practiceToFinish = document.getElementById('practiceToFinish');
+    const fluteViewContents = document.getElementById('fluteViewContents');
+    const fluteFinish = document.getElementById('fluteFinish');
+
+    function updateModuleProgress(value) {
+        if (!module1Progress || !module1ProgressFill) return;
+        const currentStage = value === 100 ? 5 : value / 20;
+        module1ProgressFill.style.width = `${value}%`;
+        module1Progress.setAttribute('aria-valuenow', String(value));
+        module1ProgressSteps.forEach(step => {
+            const stage = Number(step.dataset.progressStage);
+            const isCurrent = stage === currentStage;
+            step.classList.toggle('is-current', isCurrent);
+            step.classList.toggle('is-complete', stage < currentStage);
+            if (isCurrent) step.setAttribute('aria-current', 'step');
+            else step.removeAttribute('aria-current');
+        });
+    }
 
     function showNotesSection() {
+        clearActiveNote();
+        updateModuleProgress(20);
         positionIntro.hidden = true;
         positionIntro.classList.remove('active');
         notesSection.hidden = false;
@@ -22,6 +49,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function showPositionIntro() {
+        clearActiveNote();
+        updateModuleProgress(0);
         notesSection.hidden = true;
         notesSection.classList.remove('active');
         positionIntro.hidden = false;
@@ -31,6 +60,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function showSequenceSection() {
+        clearActiveNote();
+        updateModuleProgress(40);
         notesSection.hidden = true;
         notesSection.classList.remove('active');
         sequenceSection.hidden = false;
@@ -39,6 +70,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function showNotesFromSequence() {
+        clearActiveNote();
+        updateModuleProgress(20);
         sequenceSection.hidden = true;
         sequenceSection.classList.remove('active');
         notesSection.hidden = false;
@@ -47,29 +80,74 @@ document.addEventListener('DOMContentLoaded', () => {
         notesNext?.focus({ preventScroll: true });
     }
 
-    function showNotePractice() {
+    function showNumericSequence() {
+        clearActiveNote();
+        updateModuleProgress(60);
         sequenceSection.hidden = true;
         sequenceSection.classList.remove('active');
-        notePracticeSection.hidden = false;
-        notePracticeSection.classList.add('active');
+        numericSequenceSection.hidden = false;
+        numericSequenceSection.classList.add('active');
         window.scrollTo(0, 0);
     }
 
-    function showSequenceFromPractice() {
-        notePracticeSection.hidden = true;
-        notePracticeSection.classList.remove('active');
+    function showSequenceFromNumeric() {
+        clearActiveNote();
+        updateModuleProgress(40);
+        numericSequenceSection.hidden = true;
+        numericSequenceSection.classList.remove('active');
         sequenceSection.hidden = false;
         sequenceSection.classList.add('active');
         window.scrollTo(0, 0);
         sequenceNext?.focus({ preventScroll: true });
     }
 
+    function showNotePractice() {
+        clearActiveNote();
+        updateModuleProgress(80);
+        numericSequenceSection.hidden = true;
+        numericSequenceSection.classList.remove('active');
+        notePracticeSection.hidden = false;
+        notePracticeSection.classList.add('active');
+        window.scrollTo(0, 0);
+    }
+
+    function showNumericFromPractice() {
+        clearActiveNote();
+        updateModuleProgress(60);
+        notePracticeSection.hidden = true;
+        notePracticeSection.classList.remove('active');
+        numericSequenceSection.hidden = false;
+        numericSequenceSection.classList.add('active');
+        window.scrollTo(0, 0);
+        numericSequenceNext?.focus({ preventScroll: true });
+    }
+
     positionIntroNext?.addEventListener('click', showNotesSection);
     positionIntroBack?.addEventListener('click', showPositionIntro);
     notesNext?.addEventListener('click', showSequenceSection);
     sequenceBack?.addEventListener('click', showNotesFromSequence);
-    sequenceNext?.addEventListener('click', showNotePractice);
-    notePracticeBack?.addEventListener('click', showSequenceFromPractice);
+    sequenceNext?.addEventListener('click', showNumericSequence);
+    numericSequenceBack?.addEventListener('click', showSequenceFromNumeric);
+    numericSequenceNext?.addEventListener('click', showNotePractice);
+    notePracticeBack?.addEventListener('click', showNumericFromPractice);
+
+    function showFinalSection() {
+        clearActiveNote();
+        notePracticeSection.hidden = true;
+        notePracticeSection.classList.remove('active');
+        finalSection.hidden = false;
+        finalSection.classList.add('active');
+        updateModuleProgress(100);
+        window.scrollTo(0, 0);
+    }
+
+    practiceToFinish?.addEventListener('click', showFinalSection);
+    fluteViewContents?.addEventListener('click', showPositionIntro);
+    fluteFinish?.addEventListener('click', () => {
+        window.location.href = 'sonidos.html?menu=1#sound-options';
+    });
+
+    updateModuleProgress(0);
 
     const fluteNoteData = [
         { note: 'SOL', slug: 'sol', thumbOpen: true, frontStates: ['open', 'open', 'open', 'open', 'open', 'covered'] },
@@ -242,7 +320,6 @@ document.addEventListener('DOMContentLoaded', () => {
         practiceIndex = 0;
         practiceComplete.hidden = true;
         practiceActions.hidden = false;
-        practiceFinish.disabled = false;
         renderPracticeNote();
     });
 
@@ -258,8 +335,19 @@ document.addEventListener('DOMContentLoaded', () => {
     let activeNoteCard = null;
     let activeNoteButton = null;
 
+    const explorerAudioPaths = {
+        sol: { grave: 'Notas Flauta/sol grave.mp3', agudo: 'Notas Flauta/SOL Agudo.mp3' },
+        fa: { grave: 'Notas Flauta/FA GRAVE.mp3', agudo: 'Notas Flauta/FA AGUDO.mp3' },
+        mi: { grave: 'Notas Flauta/Mi Grave.mp3', agudo: 'Notas Flauta/MI AGUDO.mp3' },
+        re: { grave: 'Notas Flauta/RE GRAVE.mp3', agudo: 'Notas Flauta/RE Agudo.mp3' },
+        do: { grave: 'Notas Flauta/DO Grave.mp3', agudo: 'Notas Flauta/DO Agudo.mp3' },
+        si: { grave: 'Notas Flauta/SI GRAVE.mp3', agudo: 'Notas Flauta/Si agudo.mp3' },
+        la: { grave: 'Notas Flauta/LA GRAVE.mp3', agudo: 'Notas Flauta/LA AGUDO.mp3' }
+    };
+
     btnBack?.addEventListener('click', () => {
-        window.location.href = 'sonidos.html';
+        clearActiveNote();
+        window.location.href = 'sonidos.html?menu=1#sound-options';
     });
 
     function clearActiveNote() {
@@ -279,6 +367,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const card = document.createElement('article');
         card.className = 'flute-note-card';
         card.dataset.note = note;
+        const noteAudioPaths = explorerAudioPaths[slug];
 
         const frontHoles = frontStates.map((state, index) => {
             const label = state === 'open' ? 'abierto' : 'tapado';
@@ -297,8 +386,8 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
             <h3 class="flute-note-label">${note}</h3>
             <div class="flute-note-controls" aria-label="Reproducir nota ${note}">
-                <button class="flute-note-button" type="button" data-register="grave" data-audio="audio/flauta/${slug}_grave.mp3" aria-label="Reproducir ${note} grave" aria-pressed="false">Grave</button>
-                <button class="flute-note-button" type="button" data-register="agudo" data-audio="audio/flauta/${slug}_agudo.mp3" aria-label="Reproducir ${note} agudo" aria-pressed="false">Agudo</button>
+                <button class="flute-note-button" type="button" data-register="grave" data-audio="${noteAudioPaths.grave}" aria-label="Reproducir ${note} grave" aria-pressed="false">Grave</button>
+                <button class="flute-note-button" type="button" data-register="agudo" data-audio="${noteAudioPaths.agudo}" aria-label="Reproducir ${note} agudo" aria-pressed="false">Agudo</button>
             </div>`;
 
         return card;
@@ -312,6 +401,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const register = button.dataset.register;
         const audioPath = button.dataset.audio;
         const audio = new Audio(audioPath);
+        audio.preload = 'auto';
+        audio.currentTime = 0;
 
         activeNoteAudio = audio;
         activeNoteCard = card;
@@ -333,19 +424,23 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         audio.addEventListener('ended', () => {
+            if (activeNoteAudio !== audio) return;
             finishPlayback();
             fluteNotesStatus.textContent = `${note} ${register}: reproducción terminada.`;
         }, { once: true });
 
         audio.addEventListener('error', () => {
+            if (activeNoteAudio !== audio) return;
             finishPlayback();
             fluteNotesStatus.textContent = `Audio pendiente: añade «${audioPath}» para escuchar esta nota.`;
         }, { once: true });
 
         audio.play().then(() => {
+            if (activeNoteAudio !== audio) return;
             card.classList.add('is-playing');
             fluteNotesStatus.textContent = `Reproduciendo ${note} ${register}.`;
         }).catch(() => {
+            if (activeNoteAudio !== audio) return;
             finishPlayback();
             fluteNotesStatus.textContent = `Audio pendiente: añade «${audioPath}» para escuchar esta nota.`;
         });

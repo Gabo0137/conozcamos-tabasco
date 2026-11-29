@@ -2,6 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const timing = { slow: 760, normal: 500, fast: 300, veryFast: 220 };
     const baseCard = document.querySelector('.zapateado-card');
     const demoContainer = baseCard?.parentElement;
+    const valceoContainer = document.getElementById('valceoDemoContainer');
     let activeSimulator = null;
     let activeView = 'menu';
     const progressionKey = 'tambor_toque_progress_v1';
@@ -213,7 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     nextDue = 0;
                     rhythmProgress[rhythmKey] = true;
                     persistRhythmProgress();
-                    updateMenuProgress();
+                    updateTamborProgress();
                     playButton.classList.remove('is-selected');
                     pauseButton.classList.remove('is-selected');
                     completionTimer = window.setTimeout(() => {
@@ -280,7 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return api;
     }
 
-    if (!baseCard || !demoContainer) return;
+    if (!baseCard || !demoContainer || !valceoContainer) return;
 
     baseCard.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
     isolateSvgIds(baseCard, 'zapateado-');
@@ -290,12 +291,12 @@ document.addEventListener('DOMContentLoaded', () => {
     valceoCard.querySelectorAll('input[name="zapSpeed"]').forEach(input => { input.name = 'valceoSpeed'; });
     valceoCard.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
     isolateSvgIds(valceoCard, 'valceo-');
-    demoContainer.appendChild(valceoCard);
+    valceoContainer.appendChild(valceoCard);
 
     const zapateadoSimulator = createSimulator(baseCard, rhythmConfigs.zapateado, 'zapateado');
     const valceoSimulator = createSimulator(valceoCard, rhythmConfigs.valceo, 'valceo');
 
-    // ===== Minijuego: desafíos individuales y combinados =====
+    // ===== Minijuego: desafíos individuales =====
     const gameChallengeName = document.getElementById('gameChallengeName');
     const gameCounter = document.getElementById('gameCounter');
     const gameReset = document.getElementById('gameReset');
@@ -323,19 +324,8 @@ document.addEventListener('DOMContentLoaded', () => {
             groups: rhythmConfigs.valceo.groups,
             audioSequence: audioSequenceFor('valceo')
         },
-        {
-            name: 'Zapateado + Valceo',
-            prompt: '¡Combina el ritmo Zapateado con Valceo!',
-            groups: [...rhythmConfigs.zapateado.groups, ...rhythmConfigs.valceo.groups],
-            audioSequence: [...audioSequenceFor('zapateado'), ...audioSequenceFor('valceo')]
-        },
-        {
-            name: 'Valceo + Zapateado',
-            prompt: '¡Combina el ritmo Valceo con Zapateado!',
-            groups: [...rhythmConfigs.valceo.groups, ...rhythmConfigs.zapateado.groups],
-            audioSequence: [...audioSequenceFor('valceo'), ...audioSequenceFor('zapateado')]
-        }
     ];
+    let evaluationProgress = { zapateado: false, valceo: false };
     let currentChallenge;
     let gameExpected = [];
     let gamePlayed = [];
@@ -403,7 +393,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function chooseGameChallenge() {
-        currentChallenge = gameChallenges[Math.floor(Math.random() * gameChallenges.length)];
+        const nextChallenge = gameChallenges.find(challenge => !evaluationProgress[challenge.name.toLowerCase()]);
+        currentChallenge = nextChallenge || gameChallenges[0];
         gameExpected = flatGroups(currentChallenge.groups);
         gamePlayed = [];
         gameChallengeName.textContent = currentChallenge.name;
@@ -453,6 +444,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     gameModalAccept.addEventListener('click', () => {
         gameModal.hidden = true;
+        if (gameOutcome === 'success') {
+            evaluationProgress[currentChallenge.name.toLowerCase()] = true;
+            const completedBoth = evaluationProgress.zapateado && evaluationProgress.valceo;
+            updateTamborProgress();
+            nextButton.disabled = !completedBoth;
+            if (!completedBoth) {
+                chooseGameChallenge();
+                gameResults.hidden = true;
+                return;
+            }
+        }
         gameResults.hidden = false;
         renderGameSequence(expectedResult, currentChallenge.groups, null, gameOutcome === 'success');
         renderGameSequence(playedResult, currentChallenge.groups, gamePlayed, true);
@@ -467,81 +469,62 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     chooseGameChallenge();
 
-    const menu = document.getElementById('tamborMenu');
-    const demoSection = document.getElementById('tamborDemo');
-    const gameSection = document.getElementById('tamborGame');
-    const viewSections = [demoSection, gameSection];
+    const stages = [...document.querySelectorAll('[data-tambor-stage-view]')];
+    const progress = document.getElementById('tamborProgress');
+    const progressFill = document.getElementById('tamborProgressFill');
+    const progressSteps = [...document.querySelectorAll('[data-tambor-stage]')];
     const backButton = document.getElementById('btnBack');
-    const menuButton = document.getElementById('btnMenu');
-    const menuCards = [...document.querySelectorAll('[data-open-view]')];
-    const gameMenuCard = menuCards.find(card => card.dataset.openView === 'game');
-    const lockedDialog = document.createElement('dialog');
-    lockedDialog.className = 'tambor-lock-dialog';
-    lockedDialog.innerHTML = '<div class="tambor-lock-icon" aria-hidden="true">🔒</div><p>Antes de continuar, explora los dos tipos de toques: Zapateado y Valceo</p><button type="button">Aceptar</button>';
-    document.body.appendChild(lockedDialog);
-    lockedDialog.querySelector('button').addEventListener('click', () => lockedDialog.close());
+    const previousButton = document.getElementById('tamborPrevious');
+    const nextButton = document.getElementById('tamborNext');
+    let currentStage = 0;
 
-    function updateMenuProgress() {
-        const bothRhythmsCompleted = rhythmProgress.zapateado && rhythmProgress.valceo;
-        menuCards.forEach(card => {
-            const view = card.dataset.openView;
-            const isGame = view === 'game';
-            const completed = view === 'zapateado' ? rhythmProgress.zapateado : view === 'valceo' ? rhythmProgress.valceo : bothRhythmsCompleted;
-            card.classList.toggle('is-complete', completed);
-            card.classList.toggle('is-locked', isGame && !bothRhythmsCompleted);
-            card.setAttribute('aria-disabled', String(isGame && !bothRhythmsCompleted));
-            let state = card.querySelector('.menu-card-state');
-            if (!state) {
-                state = document.createElement('span');
-                state.className = 'menu-card-state';
-                state.setAttribute('aria-hidden', 'true');
-                card.appendChild(state);
-            }
-            state.textContent = isGame && !bothRhythmsCompleted ? '🔒' : completed ? '✓' : '';
+    function updateTamborProgress() {
+        const percentage = Math.round(currentStage * (100 / Math.max(1, progressSteps.length - 1)));
+        if (progress) {
+            progress.setAttribute('aria-valuenow', String(percentage));
+            progressFill.style.width = `${percentage}%`;
+        }
+        progressSteps.forEach(step => {
+            const stage = Number(step.dataset.tamborStage);
+            step.classList.toggle('is-current', stage === currentStage);
+            step.classList.toggle('is-complete', stage < currentStage);
         });
-        if (gameMenuCard) gameMenuCard.title = bothRhythmsCompleted ? '' : 'Completa Zapateado y Valceo para continuar';
     }
 
-    function showMenu() {
+    function showStage(index) {
+        if (index === 6 && !(evaluationProgress.zapateado && evaluationProgress.valceo)) return;
+        const nextStage = Math.max(0, Math.min(stages.length - 1, index));
         stopAllActivities();
-        activeView = 'menu';
-        viewSections.forEach(section => section.classList.remove('is-visible'));
-        baseCard.hidden = false;
-        valceoCard.hidden = false;
-        menu.classList.remove('is-hidden');
-        backButton.hidden = false;
-        menuButton.hidden = true;
-    }
-
-    menuButton?.addEventListener('click', showMenu);
-
-    function showView(view) {
-        stopAllActivities();
-        activeView = view;
-        menu.classList.add('is-hidden');
-        backButton.hidden = true;
-        menuButton.hidden = false;
-        viewSections.forEach(section => section.classList.remove('is-visible'));
-        baseCard.hidden = view !== 'zapateado';
-        valceoCard.hidden = view !== 'valceo';
-        if (view === 'zapateado' || view === 'valceo') demoSection.classList.add('is-visible');
-        if (view === 'game') gameSection.classList.add('is-visible');
-    }
-
-    document.querySelectorAll('[data-open-view]').forEach(card => {
-        card.addEventListener('click', () => {
-            if (card.dataset.openView === 'game' && !(rhythmProgress.zapateado && rhythmProgress.valceo)) {
-                if (typeof lockedDialog.showModal === 'function') lockedDialog.showModal();
-                return;
-            }
-            showView(card.dataset.openView);
+        currentStage = nextStage;
+        activeView = nextStage === 2 ? 'zapateado' : nextStage === 4 ? 'valceo' : nextStage === 5 ? 'game' : nextStage === 6 ? 'final' : 'info';
+        stages.forEach((stage, stageIndex) => {
+            const visible = stageIndex === currentStage;
+            stage.hidden = !visible;
+            stage.classList.toggle('is-visible', visible);
         });
-    });
-    updateMenuProgress();
-    showMenu();
+        baseCard.hidden = currentStage !== 2;
+        valceoCard.hidden = currentStage !== 4;
+        previousButton.disabled = currentStage === 0;
+        nextButton.disabled = currentStage === stages.length - 1 || (currentStage === 5 && !(evaluationProgress.zapateado && evaluationProgress.valceo));
+        updateTamborProgress();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    previousButton?.addEventListener('click', () => showStage(currentStage - 1));
+    nextButton?.addEventListener('click', () => showStage(currentStage + 1));
+    progressSteps.forEach(step => step.addEventListener('click', () => showStage(Number(step.dataset.tamborStage))));
 
     backButton?.addEventListener('click', () => {
         stopAllActivities();
-        window.location.href = 'sonidos.html';
+        window.location.href = 'sonidos.html?menu=1#sound-options';
     });
+
+    document.getElementById('tamborViewContents')?.addEventListener('click', () => showStage(0));
+    document.getElementById('tamborFinish')?.addEventListener('click', () => {
+        window.location.href = 'sonidos.html?menu=1#sound-options';
+    });
+
+    // Cada entrada al módulo comienza en el primer contenido;
+    // el progreso de las pruebas se conserva por separado.
+    showStage(0);
 });

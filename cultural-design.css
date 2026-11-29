@@ -637,3 +637,362 @@ body[data-module="instrumentos"] .instrument-journey-meter>div{background:#29443
 body[data-module="instrumentos"] .instrument-journey-meter>div>span{background:#65b989!important}
 body[data-module="instrumentos"] .module-banner::after,body[data-module="instrumentos"] .page-end::before{display:none!important}
 body[data-module="instrumentos"] .instrument-stage-next{display:inline-flex;box-sizing:border-box;width:40px;height:40px;min-width:40px;min-height:40px;margin:0;padding:0;border:1px solid #f2c557!important;border-radius:50%;align-items:center;justify-content:center;background:#f2c557!important;color:#173f31!important;font-size:24px;font-weight:800;line-height:1;transform:translateY(-50%)}
+/* Progreso horizontal compacto compartido por Tradición e Instrumentos. */
+.learning-journey-nav,
+.instrument-journey-nav {
+    padding: 6px clamp(12px, 4vw, 42px) 8px;
+}
+
+.learning-journey-steps,
+.instrument-journey-nav ol {
+    position: relative;
+    display: grid;
+    align-items: start;
+    gap: 0;
+    width: min(100%, 1120px);
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+}
+
+.learning-journey-steps li,
+.instrument-journey-nav li {
+    position: relative;
+    min-width: 0;
+    z-index: 1;
+}
+
+.learning-journey-steps li:not(:last-child)::after,
+.instrument-journey-nav li:not(:last-child)::after {
+    position: absolute;
+    top: 11px;
+    right: 0;
+    left: 50%;
+    height: 2px;
+    background: #52665f;
+    content: '';
+    z-index: -1;
+}
+
+.learning-journey-steps li.is-complete:not(:last-child)::after,
+.instrument-journey-nav li.is-complete:not(:last-child)::after {
+    background: #f2c557;
+}
+
+.learning-journey-steps button,
+.instrument-journey-nav button {
+    position: relative;
+    display: flex;
+    width: 100%;
+    min-height: 42px;
+    align-items: center;
+    flex-direction: column;
+    gap: 3px;
+    padding: 0 4px;
+    border: 0 !important;
+    border-radius: 0;
+    background: transparent !important;
+    color: #aebdb5 !important;
+    font-size: clamp(9px, .75vw, 12px);
+    font-weight: 800;
+    line-height: 1.1;
+    text-align: center;
+    transform: none !important;
+}
+
+.learning-journey-icon,
+.instrument-journey-icon {
+    display: grid;
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    place-items: center;
+    border: 2px solid #52665f;
+    border-radius: 50%;
+    background: #29443e !important;
+    color: #aebdb5 !important;
+    font-size: 11px !important;
+    line-height: 1;
+    transition: background-color .35s ease, border-color .35s ease, color .35s ease, box-shadow .35s ease, transform .35s ease;
+}
+
+.learning-journey-steps li.is-current button,
+.instrument-journey-nav li.is-current button {
+    color: #f2c557 !important;
+}
+
+.learning-journey-steps li.is-current .learning-journey-icon,
+.instrument-journey-nav li.is-current .instrument-journey-icon {
+    border-color: #f2c557 !important;
+    background: #f2c557 !important;
+    color: #173f31 !important;
+    box-shadow: 0 0 0 3px rgba(242, 197, 87, .22), 0 0 10px rgba(242, 197, 87, .45);
+    transform: scale(1.12);
+}
+
+.learning-journey-steps li.is-complete button,
+.instrument-journey-nav li.is-complete button {
+    color: #f2c557 !important;
+}
+
+.learning-journey-steps li.is-complete .learning-journey-icon,
+.instrument-journey-nav li.is-complete .instrument-journey-icon {
+    border-color: #f2c557 !important;
+    background: #f2c557 !important;
+    color: #173f31 !important;
+    font-size: 13px !important;
+}
+
+.learning-journey-steps li.is-locked button,
+.instrument-journey-nav li.is-locked button {
+    color: #84958c !important;
+}
+
+.learning-journey-steps li.is-locked .learning-journey-icon,
+.instrument-journey-nav li.is-locked .instrument-journey-icon {
+    border-color: #52665f !important;
+    background: #29443e !important;
+    color: #84958c !important;
+}
+
+.instrument-journey-nav ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 960px;
+}
+
+.instrument-journey-meter {
+    display: none !important;
+}
+
+@media (max-width: 760px) {
+    .learning-journey-nav,
+    .instrument-journey-nav {
+        padding: 5px 8px 7px;
+    }
+
+    .learning-journey-steps button,
+    .instrument-journey-nav button {
+        min-height: 42px;
+        gap: 2px;
+        padding: 0 2px;
+        font-size: 9px;
+    }
+
+    .learning-journey-icon,
+    .instrument-journey-icon {
+        flex-basis: 21px;
+        width: 21px;
+        height: 21px;
+        font-size: 10px !important;
+    }
+
+    .learning-journey-steps li:not(:last-child)::after,
+    .instrument-journey-nav li:not(:last-child)::after {
+        top: 9px;
+    }
+}
+
+/* Prioridad final: mismo recorrido visual que la barra de module1. */
+body[data-module="tradicion"] .learning-journey-nav,
+body[data-module="instrumentos"] .instrument-journey-nav {
+    position: sticky;
+    top: 80px;
+    z-index: 19;
+    margin: 0 calc(50% - 50vw) 18px;
+    padding: 6px clamp(12px, 4vw, 42px) 8px;
+    border-bottom: 1px solid rgba(181, 211, 189, .33);
+    background: rgba(6, 60, 54, .94) !important;
+    box-shadow: 0 8px 20px rgba(3, 34, 30, .28);
+}
+
+body[data-module="tradicion"] .learning-journey-steps,
+body[data-module="instrumentos"] .instrument-journey-nav ol {
+    position: relative;
+    display: grid;
+    align-items: start;
+    gap: 0;
+    width: min(100%, 1120px);
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+}
+
+body[data-module="tradicion"] .learning-journey-steps {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+body[data-module="instrumentos"] .instrument-journey-nav ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 960px;
+}
+
+body[data-module="tradicion"] .learning-journey-steps li,
+body[data-module="instrumentos"] .instrument-journey-nav li {
+    position: relative;
+    min-width: 0;
+    z-index: 1;
+}
+
+body[data-module="tradicion"] .learning-journey-steps li:not(:last-child)::after,
+body[data-module="instrumentos"] .instrument-journey-nav li:not(:last-child)::after {
+    position: absolute;
+    top: 11px;
+    right: 0;
+    left: 50%;
+    height: 2px;
+    background: #52665f !important;
+    content: '';
+    z-index: -1;
+}
+
+body[data-module="tradicion"] .learning-journey-steps li.is-complete:not(:last-child)::after,
+body[data-module="instrumentos"] .instrument-journey-nav li.is-complete:not(:last-child)::after {
+    background: #f2c557 !important;
+}
+
+body[data-module="tradicion"] .learning-journey-steps button,
+body[data-module="instrumentos"] .instrument-journey-nav button {
+    position: relative;
+    display: flex;
+    width: 100%;
+    min-height: 42px;
+    align-items: center;
+    flex-direction: column;
+    gap: 3px;
+    padding: 0 4px;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #aebdb5 !important;
+    font-size: clamp(9px, .75vw, 12px);
+    font-weight: 800;
+    line-height: 1.1;
+    text-align: center;
+    transform: none !important;
+}
+
+body[data-module="tradicion"] .learning-journey-icon,
+body[data-module="instrumentos"] .instrument-journey-icon {
+    display: grid;
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    place-items: center;
+    border: 2px solid #52665f !important;
+    border-radius: 50%;
+    background: #29443e !important;
+    color: #aebdb5 !important;
+    font-size: 11px !important;
+}
+
+body[data-module="tradicion"] .learning-journey-steps li.is-current button,
+body[data-module="instrumentos"] .instrument-journey-nav li.is-current button {
+    color: #f2c557 !important;
+}
+
+body[data-module="tradicion"] .learning-journey-steps li.is-current .learning-journey-icon,
+body[data-module="instrumentos"] .instrument-journey-nav li.is-current .instrument-journey-icon {
+    border-color: #f2c557 !important;
+    background: #f2c557 !important;
+    color: #173f31 !important;
+    box-shadow: 0 0 0 3px rgba(242, 197, 87, .22), 0 0 10px rgba(242, 197, 87, .45);
+    transform: scale(1.12);
+}
+
+body[data-module="tradicion"] .learning-journey-steps li.is-complete button,
+body[data-module="instrumentos"] .instrument-journey-nav li.is-complete button {
+    color: #f2c557 !important;
+}
+
+body[data-module="tradicion"] .learning-journey-steps li.is-complete .learning-journey-icon,
+body[data-module="instrumentos"] .instrument-journey-nav li.is-complete .instrument-journey-icon {
+    border-color: #f2c557 !important;
+    background: #f2c557 !important;
+    color: #173f31 !important;
+    font-size: 13px !important;
+}
+
+body[data-module="tradicion"] .learning-journey-steps li.is-locked button,
+body[data-module="instrumentos"] .instrument-journey-nav li.is-locked button {
+    color: #84958c !important;
+}
+
+/* Cada segmento une el centro de una etapa con el centro de la siguiente. */
+body[data-module="tradicion"] .learning-journey-steps li:not(:last-child)::after,
+body[data-module="instrumentos"] .instrument-journey-nav li:not(:last-child)::after {
+    right: auto;
+    left: 50%;
+    width: 100%;
+}
+
+body[data-module="tradicion"] .learning-journey-steps li.is-locked .learning-journey-icon,
+body[data-module="instrumentos"] .instrument-journey-nav li.is-locked .instrument-journey-icon {
+    border-color: #52665f !important;
+    background: #29443e !important;
+    color: #84958c !important;
+}
+
+body[data-module="instrumentos"] .instrument-journey-meter {
+    display: none !important;
+}
+
+@media (max-width: 760px) {
+    body[data-module="tradicion"] .learning-journey-nav,
+    body[data-module="instrumentos"] .instrument-journey-nav {
+        top: 76px;
+        margin-bottom: 12px;
+        padding: 5px 8px 7px;
+    }
+
+    body[data-module="tradicion"] .learning-journey-steps button,
+    body[data-module="instrumentos"] .instrument-journey-nav button {
+        min-height: 42px;
+        gap: 2px;
+        padding: 0 2px;
+        font-size: 9px;
+    }
+
+    body[data-module="tradicion"] .learning-journey-icon,
+    body[data-module="instrumentos"] .instrument-journey-icon {
+        flex-basis: 21px;
+        width: 21px;
+        height: 21px;
+        font-size: 10px !important;
+    }
+
+    body[data-module="tradicion"] .learning-journey-steps li:not(:last-child)::after,
+    body[data-module="instrumentos"] .instrument-journey-nav li:not(:last-child)::after {
+        top: 9px;
+    }
+}
+
+/* Elimina los fondos rectangulares heredados de los estados anteriores. */
+body[data-module="tradicion"] .learning-journey-steps li.is-current button,
+body[data-module="tradicion"] .learning-journey-steps li.is-complete button,
+body[data-module="tradicion"] .learning-journey-steps li.is-locked button,
+body[data-module="instrumentos"] .instrument-journey-nav li.is-current button,
+body[data-module="instrumentos"] .instrument-journey-nav li.is-complete button,
+body[data-module="instrumentos"] .instrument-journey-nav li.is-locked button {
+    min-height: 42px !important;
+    padding: 0 4px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+body[data-module="tradicion"] .learning-journey-steps li.is-current button,
+body[data-module="instrumentos"] .instrument-journey-nav li.is-current button {
+    color: #f2c557 !important;
+}
+
+body[data-module="tradicion"] .learning-journey-steps li.is-complete button,
+body[data-module="instrumentos"] .instrument-journey-nav li.is-complete button {
+    color: #f2c557 !important;
+}
+
+body[data-module="tradicion"] .learning-journey-steps li.is-locked button,
+body[data-module="instrumentos"] .instrument-journey-nav li.is-locked button {
+    color: #84958c !important;
+}

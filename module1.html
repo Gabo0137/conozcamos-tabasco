@@ -25,6 +25,20 @@
         </div>
     </nav>
 
+    <div class="module1-progress" id="module1Progress" role="progressbar" aria-label="Progreso del módulo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="module1-progress-track" aria-hidden="true">
+            <span class="module1-progress-fill" id="module1ProgressFill"></span>
+        </div>
+        <ol class="module1-progress-steps" aria-label="Etapas del recorrido">
+            <li class="is-current" data-progress-stage="0"><span class="module1-progress-dot">1</span><span class="module1-progress-name">Bienvenida</span></li>
+            <li data-progress-stage="1"><span class="module1-progress-dot">2</span><span class="module1-progress-name">Notas musicales</span></li>
+            <li data-progress-stage="2"><span class="module1-progress-dot">3</span><span class="module1-progress-name">Técnica 1</span></li>
+            <li data-progress-stage="3"><span class="module1-progress-dot">4</span><span class="module1-progress-name">Técnica 2</span></li>
+            <li data-progress-stage="4"><span class="module1-progress-dot">5</span><span class="module1-progress-name">A prueba</span></li>
+        <li data-progress-stage="5"><span class="module1-progress-dot">6</span><span class="module1-progress-name">Finalización</span></li>
+        </ol>
+    </div>
+
     <main class="module-main module1-simulator-main">
         <section class="content-section active position-intro-section" id="sectionPositionIntro" aria-labelledby="positionIntroTitle">
             <div class="section-container position-intro-container">
@@ -39,7 +53,7 @@
                             <li><strong>Mano izquierda:</strong> utiliza los dedos índice, medio y anular para los tres primeros orificios y el pulgar para el orificio posterior.</li>
                             <li><strong>Mano derecha:</strong> utiliza los dedos índice, medio y anular para los tres orificios restantes.</li>
                         </ul>
-                        <button class="position-intro-next" id="positionIntroNext" type="button" aria-label="Avanzar a las notas musicales">&gt;</button>
+                        <button class="position-intro-next" id="positionIntroNext" type="button" aria-label="Avanzar a las notas en la flauta de carrizo">&gt;</button>
                     </div>
                 </div>
             </div>
@@ -48,13 +62,13 @@
             <div class="section-container module1-simulator-container">
                 <section class="flute-notes-explorer" id="fluteNotesExplorer" aria-labelledby="fluteNotesTitle">
                     <div class="flute-notes-heading">
-                        <button class="position-intro-back" id="positionIntroBack" type="button" aria-label="Regresar a la posición de las manos">&lt;</button>
-                        <h2 class="flute-notes-title" id="fluteNotesTitle">Explora las notas de la flauta de carrizo</h2>
+                        <button class="position-intro-back" id="positionIntroBack" type="button" aria-label="Regresar al contenido inicial">&lt;</button>
+                        <h2 class="flute-notes-title" id="fluteNotesTitle">Notas en la flauta de carrizo</h2>
                         <p class="flute-notes-desc">Los círculos oscuros indican los orificios que debes tapar y los claros, los que debes dejar abiertos. Selecciona Grave o Agudo para escuchar cada nota</p>
                     </div>
                     <div class="flute-notes-grid" id="fluteNotesGrid"></div>
                     <p class="flute-notes-status" id="fluteNotesStatus" role="status" aria-live="polite">Selecciona «Grave» o «Agudo» para explorar una nota.</p>
-                    <button class="position-intro-next flute-notes-next" id="fluteNotesNext" type="button" aria-label="Avanzar a la secuencia de las notas">&gt;</button>
+                    <button class="position-intro-next flute-notes-next" id="fluteNotesNext" type="button" aria-label="Avanzar a la primera técnica de aprendizaje">&gt;</button>
                 </section>
             </div>
         </section>
@@ -62,9 +76,21 @@
         <section class="content-section" id="sectionSequence" aria-label="Aprende la secuencia de las notas" hidden>
             <div class="section-container module1-simulator-container">
                 <section class="flute-sequence-panel" aria-label="Explicación de la secuencia de las notas">
-                    <button class="position-intro-back flute-sequence-back" id="fluteSequenceBack" type="button" aria-label="Regresar a las notas musicales">&lt;</button>
+                    <button class="position-intro-back flute-sequence-back" id="fluteSequenceBack" type="button" aria-label="Regresar a las notas en la flauta de carrizo">&lt;</button>
+                    <h2 class="flute-sequence-title">Primero abajo, después el pulgar y de arriba hacia abajo</h2>
                     <img class="flute-sequence-image" src="Explicacion de las notas.webp" alt="Aprende la secuencia de las notas de la flauta de carrizo">
-                    <button class="position-intro-next flute-sequence-next" id="fluteSequenceNext" type="button" aria-label="Avanzar a la actividad Construye las notas musicales">&gt;</button>
+                    <button class="position-intro-next flute-sequence-next" id="fluteSequenceNext" type="button" aria-label="Avanzar a la segunda técnica de aprendizaje">&gt;</button>
+                </section>
+            </div>
+        </section>
+
+        <section class="content-section" id="sectionNumericSequence" aria-label="Secuencia numérica de las notas" hidden>
+            <div class="section-container module1-simulator-container">
+                <section class="flute-sequence-panel" aria-label="Secuencia numérica de las notas de la flauta">
+                    <button class="position-intro-back numeric-sequence-back" id="numericSequenceBack" type="button" aria-label="Regresar a la primera técnica de aprendizaje">&lt;</button>
+                    <h2 class="flute-sequence-title">Ancla abajo, sube atrás y baja en escalera</h2>
+                    <img class="flute-sequence-image" src="secuencia numérica de las notas.webp" alt="Secuencia numérica de las notas de la flauta de carrizo">
+                    <button class="position-intro-next numeric-sequence-next" id="numericSequenceNext" type="button" aria-label="Avanzar a Construye las notas musicales">&gt;</button>
                 </section>
             </div>
         </section>
@@ -72,24 +98,28 @@
         <section class="content-section" id="sectionNotePractice" aria-labelledby="notePracticeTitle" hidden>
             <div class="section-container module1-simulator-container">
                 <section class="note-practice-panel" aria-labelledby="notePracticeTitle">
-                    <button class="position-intro-back note-practice-back" id="notePracticeBack" type="button" aria-label="Regresar a la explicación de la secuencia">&lt;</button>
+                    <button class="position-intro-back note-practice-back" id="notePracticeBack" type="button" aria-label="Regresar a la segunda técnica de aprendizaje">&lt;</button>
                     <div class="note-practice-heading">
                         <h2 id="notePracticeTitle">Construye las notas musicales</h2>
                         <p>Destapa o tapa los orificios para construir cada nota de la flauta de carrizo.</p>
-                    </div>
-                    <div class="note-practice-toolbar">
-                        <div class="note-practice-modes" role="group" aria-label="Modalidad de la actividad">
-                            <button class="note-practice-mode is-active" id="practiceHelp" type="button" aria-pressed="true">Con ayuda</button>
-                            <button class="note-practice-mode" id="practiceNoHelp" type="button" aria-pressed="false">Sin ayuda</button>
-                        </div>
                         <div class="note-practice-counter" id="practiceCounter" aria-live="polite">Nota 1 de 7</div>
                     </div>
                     <div class="note-practice-workspace" id="notePracticeWorkspace">
                         <div class="practice-flute-area">
-                            <h3 class="practice-note-name" id="practiceNoteName">SOL</h3>
+                            <div class="note-practice-modes" role="group" aria-label="Modalidad de la actividad">
+                                <button class="note-practice-mode is-active" id="practiceHelp" type="button" aria-pressed="true">Con ayuda</button>
+                                <button class="note-practice-mode" id="practiceNoHelp" type="button" aria-pressed="false">Sin ayuda</button>
+                            </div>
                             <div class="practice-flute" id="practiceFlute" role="group" aria-label="Orificios interactivos de la flauta">
                                 <div class="practice-mouthpiece"><span></span></div>
                                 <div class="practice-tube">
+                                    <span class="practice-note-label practice-note-label-f" aria-hidden="true">FA</span>
+                                    <span class="practice-note-label practice-note-label-e" aria-hidden="true">MI</span>
+                                    <span class="practice-note-label practice-note-label-d" aria-hidden="true">RE</span>
+                                    <span class="practice-note-label practice-note-label-c" aria-hidden="true">DO</span>
+                                    <span class="practice-note-label practice-note-label-b" aria-hidden="true">SI</span>
+                                    <span class="practice-note-label practice-note-label-a" aria-hidden="true">LA</span>
+                                    <span class="practice-note-label practice-note-label-g" aria-hidden="true">SOL</span>
                                     <button class="practice-hole practice-thumb-hole is-open" type="button" data-hole="thumb" aria-label="Pulgar izquierdo, orificio posterior, abierto"></button>
                                     <button class="practice-hole is-open" type="button" data-hole="0" aria-label="Índice izquierdo, orificio frontal 1, abierto"></button>
                                     <button class="practice-hole is-open" type="button" data-hole="1" aria-label="Medio izquierdo, orificio frontal 2, abierto"></button>
@@ -102,6 +132,11 @@
                             <div class="practice-flute-caption">Haz clic en los círculos para tapar o destapar</div>
                         </div>
                         <div class="practice-fingers-panel">
+                            <div class="practice-note-display" aria-live="polite">
+                                <span class="practice-note-display-icon" aria-hidden="true">♫</span>
+                                <span class="practice-note-display-label">Nota actual:</span>
+                                <strong class="practice-note-display-value" id="practiceNoteName">SOL</strong>
+                            </div>
                             <p class="practice-fingers-instruction" id="practiceInstruction">Indicaciones para construir la nota:</p>
                             <div class="practice-finger-groups" id="practiceFingerList">
                                 <div class="practice-hand-group">
@@ -126,18 +161,32 @@
                     </div>
                     <p class="practice-feedback" id="practiceFeedback" role="status" aria-live="polite"></p>
                     <div class="practice-actions">
-                        <button class="practice-action practice-check" id="practiceCheck" type="button">Comprobar</button>
                         <button class="practice-action practice-retry" id="practiceRetry" type="button">Reintentar</button>
+                        <button class="practice-action practice-check" id="practiceCheck" type="button">Comprobar</button>
                         <button class="practice-action practice-next" id="practiceNext" type="button" disabled>Siguiente nota</button>
                     </div>
                     <div class="practice-complete" id="practiceComplete" hidden>
-                        <p>¡Excelente! Has completado la actividad de reforzamiento</p>
-                        <div>
-                            <button class="practice-action practice-retry" id="practiceRestart" type="button">Volver a practicar</button>
-                            <button class="practice-action practice-finish" id="practiceFinish" type="button">Finalizar</button>
-                        </div>
+                        <p>¡Excelente! Has completado correctamente las siete notas.</p>
+                        <button class="practice-action practice-finish" id="practiceToFinish" type="button">Siguiente sección</button>
                     </div>
                 </section>
+            </div>
+        </section>
+
+        <section class="content-section module-final-section" id="sectionFinal" aria-labelledby="fluteFinalTitle" hidden>
+            <div class="module-final-shell">
+                <div class="module-final-copy">
+                    <p class="module-final-kicker">Recorrido completado</p>
+                    <h2 id="fluteFinalTitle">¡Felicidades, lo lograste!</h2>
+                    <p>Has culminado este recorrido musical. ¡Gracias por descubrir y acercarte a la música tradicional de los tamborileros de Tabasco!</p>
+                    <div class="module-final-actions">
+                        <button class="module-final-secondary" id="fluteViewContents" type="button">Ver contenidos</button>
+                        <button class="module-final-primary" id="fluteFinish" type="button">Finalizar</button>
+                    </div>
+                </div>
+                <div class="module-final-art">
+                    <img src="Niño sonriente con brazos abiertos.png" alt="Personaje celebrando">
+                </div>
             </div>
         </section>
     </main>

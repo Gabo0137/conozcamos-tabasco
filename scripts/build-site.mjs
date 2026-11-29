@@ -28,4 +28,5 @@ async function copyDirectory(relativeDirectory) {
   }
 }
 await copyDirectory('Valceo');
+await copyDirectory('Notas Flauta');
 console.log(`Sitio preparado: ${count} archivos públicos.`);

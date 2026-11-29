@@ -2129,6 +2129,137 @@ body {
     .practice-action { min-height: 27px; padding: 4px 6px; font-size: .64rem; }
 }
 
+/* Pantalla final compartida por los recorridos de flauta y tambor. */
+#module1Progress .module1-progress-steps {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.module-final-section {
+    display: flex !important;
+    min-height: 0;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(14px, 3vh, 30px) clamp(18px, 5vw, 80px);
+    background: linear-gradient(135deg, rgba(7, 72, 63, .97), rgba(8, 48, 44, .98));
+}
+
+.module-final-section[hidden] { display: none !important; }
+
+.module-final-shell {
+    display: grid;
+    width: min(100%, 1160px);
+    height: min(100%, 640px);
+    min-height: 0;
+    grid-template-columns: minmax(0, 1.08fr) minmax(260px, .92fr);
+    align-items: center;
+    overflow: hidden;
+    border: 1px solid rgba(218, 241, 222, .35);
+    border-radius: clamp(22px, 3vw, 36px);
+    background: linear-gradient(120deg, rgba(8, 77, 67, .98), rgba(13, 57, 52, .98));
+    box-shadow: 0 18px 42px rgba(3, 31, 29, .3);
+}
+
+.module-final-copy {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: clamp(10px, 1.8vh, 18px);
+    padding: clamp(26px, 5vw, 64px);
+}
+
+.module-final-kicker {
+    margin: 0;
+    color: #f2c557;
+    font-size: clamp(.8rem, 1.2vw, 1.05rem);
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.module-final-copy h2 {
+    margin: 0;
+    color: #DAF1DE !important;
+    font-size: clamp(2rem, 4.2vw, 4.2rem);
+    line-height: .98;
+}
+
+.module-final-copy > p:not(.module-final-kicker) {
+    max-width: 600px;
+    margin: 0;
+    color: #daf1de;
+    font-size: clamp(1rem, 1.6vw, 1.35rem);
+    line-height: 1.35;
+}
+
+.module-final-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.module-final-actions button {
+    min-width: 150px;
+    min-height: 44px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.module-final-secondary {
+    border: 2px solid #daf1de;
+    background: transparent;
+    color: #daf1de;
+}
+
+.module-final-primary {
+    border: 2px solid #f2c557;
+    background: #f2c557;
+    color: #075044;
+}
+
+.module-final-art {
+    display: grid;
+    height: 100%;
+    min-height: 0;
+    place-items: end center;
+    padding: clamp(12px, 2vw, 30px);
+}
+
+.module-final-art img {
+    display: block;
+    width: min(100%, 470px);
+    height: min(92%, 560px);
+    object-fit: contain;
+    object-position: center bottom;
+    filter: drop-shadow(0 18px 18px rgba(2, 25, 22, .28));
+}
+
+@media (max-width: 760px) {
+    .module-final-shell {
+        height: 100%;
+        grid-template-columns: 1fr;
+    }
+
+    .module-final-copy {
+        align-items: center;
+        padding: 24px 22px 8px;
+        text-align: center;
+    }
+
+    .module-final-art {
+        height: 38%;
+        padding: 0 18px 8px;
+    }
+
+    .module-final-art img { height: 100%; }
+    .module-final-actions { justify-content: center; }
+}
+
 @media (max-width: 760px) {
     .flute-sequence-panel { min-height: calc(100dvh - 156px); height: calc(100dvh - 156px); }
 }
@@ -2930,5 +3061,1135 @@ body {
     #sectionNotePractice .practice-actions {
         min-height: 34px;
         align-self: end;
+    }
+}
+
+/* Distribución final de «Construye las notas musicales». */
+#sectionNotePractice .note-practice-toolbar {
+    justify-content: flex-end;
+}
+
+#sectionNotePractice .practice-flute-area {
+    position: relative;
+    gap: 0;
+    overflow: visible;
+}
+
+#sectionNotePractice .practice-flute-area .note-practice-modes {
+    display: flex !important;
+    align-self: stretch;
+    justify-content: center;
+    min-height: 32px;
+    margin-bottom: 8px;
+}
+
+#sectionNotePractice .practice-flute-area .note-practice-mode {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 30px;
+    white-space: nowrap;
+}
+
+#sectionNotePractice .practice-note-name {
+    position: relative;
+    z-index: 4;
+    display: block;
+    min-height: 1.2em;
+    margin-bottom: 8px;
+    visibility: visible;
+}
+
+@media (min-width: 761px) {
+    #sectionNotePractice .practice-flute {
+        width: 82px;
+        height: 260px;
+    }
+
+    #sectionNotePractice .practice-tube {
+        width: 56px;
+        height: 228px;
+    }
+
+    #sectionNotePractice .practice-hole {
+        width: 32px;
+        height: 32px;
+    }
+
+    #sectionNotePractice .practice-flute-caption {
+        margin-top: 7px;
+    }
+}
+
+#sectionNotePractice .practice-finger-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(10px, 1.8vw, 22px);
+}
+
+#sectionNotePractice .practice-hand-group {
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid rgba(218, 241, 222, .34);
+    border-radius: 14px;
+    background: rgba(7, 89, 79, .48);
+}
+
+#sectionNotePractice .practice-hand-group h4 {
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+#sectionNotePractice .practice-note-label {
+    position: absolute;
+    z-index: 3;
+    display: grid;
+    width: 30px;
+    height: 25px;
+    place-items: center;
+    border: 2px solid #f2c557;
+    border-radius: 999px;
+    background: #07594f;
+    color: #fff9e8;
+    font-size: .78rem;
+    font-weight: 900;
+    line-height: 1;
+    pointer-events: none;
+    transform: translateY(-50%);
+}
+
+#sectionNotePractice .practice-note-label::after {
+    position: absolute;
+    width: 13px;
+    height: 2px;
+    background: #fff9e8;
+    content: '';
+}
+
+#sectionNotePractice .practice-note-label-f {
+    top: 30%;
+    left: -72px;
+}
+
+#sectionNotePractice .practice-note-label-f::after {
+    right: -13px;
+}
+
+#sectionNotePractice .practice-note-label-e,
+#sectionNotePractice .practice-note-label-d,
+#sectionNotePractice .practice-note-label-c,
+#sectionNotePractice .practice-note-label-b,
+#sectionNotePractice .practice-note-label-a,
+#sectionNotePractice .practice-note-label-g {
+    left: calc(100% + 14px);
+}
+
+#sectionNotePractice .practice-note-label-e { top: 10%; }
+#sectionNotePractice .practice-note-label-d { top: 25%; }
+#sectionNotePractice .practice-note-label-c { top: 40%; }
+#sectionNotePractice .practice-note-label-b { top: 55%; }
+#sectionNotePractice .practice-note-label-a { top: 70%; }
+#sectionNotePractice .practice-note-label-g { top: 85%; }
+
+#sectionNotePractice .practice-note-label-e::after,
+#sectionNotePractice .practice-note-label-d::after,
+#sectionNotePractice .practice-note-label-c::after,
+#sectionNotePractice .practice-note-label-b::after,
+#sectionNotePractice .practice-note-label-a::after,
+#sectionNotePractice .practice-note-label-g::after {
+    left: -13px;
+}
+
+@media (max-width: 760px) {
+    #sectionNotePractice .note-practice-toolbar {
+        margin-bottom: 4px;
+    }
+
+    #sectionNotePractice .practice-flute-area .note-practice-modes {
+        margin-bottom: 4px;
+    }
+
+    #sectionNotePractice .practice-hand-group {
+        padding: 6px;
+    }
+
+    #sectionNotePractice .practice-flute {
+        width: 76px;
+        height: 228px;
+    }
+
+    #sectionNotePractice .practice-tube {
+        width: 52px;
+        height: 198px;
+    }
+
+    #sectionNotePractice .practice-hole {
+        width: 29px;
+        height: 29px;
+    }
+
+    #sectionNotePractice .practice-note-label {
+        width: 25px;
+        height: 21px;
+        font-size: .65rem;
+    }
+
+    #sectionNotePractice .practice-note-label-f {
+        left: -57px;
+    }
+
+    #sectionNotePractice .practice-note-label-e,
+    #sectionNotePractice .practice-note-label-d,
+    #sectionNotePractice .practice-note-label-c,
+    #sectionNotePractice .practice-note-label-b,
+    #sectionNotePractice .practice-note-label-a,
+    #sectionNotePractice .practice-note-label-g {
+        left: calc(100% + 9px);
+    }
+}
+
+/* Fila reservada para retroalimentación y controles inferiores. */
+#sectionNotePractice .note-practice-panel {
+    grid-template-rows: auto minmax(0, 1fr) 34px 36px !important;
+}
+
+#sectionNotePractice .practice-feedback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 34px;
+    min-height: 34px !important;
+    margin: 0 !important;
+    overflow: hidden;
+    text-align: center;
+}
+
+#sectionNotePractice .practice-actions {
+    align-self: end;
+    min-height: 36px;
+    height: 36px;
+    margin: 0 !important;
+}
+
+@media (max-width: 760px) {
+    #sectionNotePractice .note-practice-panel {
+        grid-template-rows: auto minmax(0, 1fr) 30px 34px !important;
+    }
+
+    #sectionNotePractice .practice-feedback {
+        height: 30px;
+        min-height: 30px !important;
+        font-size: .68rem;
+    }
+
+    #sectionNotePractice .practice-actions {
+        min-height: 34px;
+        height: 34px;
+    }
+}
+
+/* Barra de progreso persistente del recorrido de la flauta. */
+.module1-progress {
+    position: fixed;
+    top: 64px;
+    right: 0;
+    left: 0;
+    z-index: 999;
+    height: 34px;
+    overflow: hidden;
+    background: rgba(6, 60, 54, .94);
+    pointer-events: none;
+}
+
+.module1-progress-track {
+    position: absolute;
+    top: 12px;
+    right: 10%;
+    left: 10%;
+    height: 2px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(218, 241, 222, .26);
+}
+
+.module1-progress-fill {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: 999px;
+    background: #f2c557;
+    box-shadow: 0 0 9px rgba(242, 197, 87, .6);
+    transition: width .5s ease;
+}
+
+.module1-progress-steps {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: start;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 2px 6%;
+    list-style: none;
+}
+
+.module1-progress-steps li {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    flex-direction: column;
+    gap: 2px;
+    color: rgba(218, 241, 222, .48);
+    opacity: .58;
+    transition: color .35s ease, opacity .35s ease;
+}
+
+.module1-progress-dot {
+    display: grid;
+    width: 18px;
+    height: 18px;
+    place-items: center;
+    border: 2px solid rgba(218, 241, 222, .44);
+    border-radius: 50%;
+    background: #07594f;
+    color: rgba(218, 241, 222, .7);
+    font-size: .62rem;
+    font-weight: 900;
+    line-height: 1;
+    transition: background .35s ease, border-color .35s ease, color .35s ease, box-shadow .35s ease;
+}
+
+.module1-progress-name {
+    max-width: 100%;
+    overflow: hidden;
+    color: inherit;
+    font-size: .54rem;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.module1-progress-steps li.is-complete,
+.module1-progress-steps li.is-current {
+    color: #f2c557;
+    opacity: 1;
+}
+
+.module1-progress-steps li.is-complete .module1-progress-dot {
+    border-color: #f2c557;
+    background: #f2c557;
+    color: #075044;
+}
+
+.module1-progress-steps li.is-current .module1-progress-dot {
+    border-color: #f2c557;
+    background: #f2c557;
+    color: #075044;
+    box-shadow: 0 0 0 3px rgba(242, 197, 87, .22), 0 0 10px rgba(242, 197, 87, .5);
+    transform: scale(1.12);
+}
+
+@media (min-width: 769px) {
+    .module1-simulator-main {
+        padding-top: 98px;
+    }
+
+    .module1-simulator-main .content-section.active {
+        min-height: calc(100dvh - 98px);
+    }
+}
+
+@media (max-width: 768px) {
+    .module1-progress {
+        top: 56px;
+        height: 27px;
+    }
+
+    .module1-progress-track {
+        top: 9px;
+        right: 8%;
+        left: 8%;
+    }
+
+    .module1-progress-steps {
+        padding: 1px 4%;
+    }
+
+    .module1-progress-dot {
+        width: 15px;
+        height: 15px;
+        font-size: .5rem;
+    }
+
+    .module1-progress-name {
+        font-size: .43rem;
+    }
+
+    .module1-simulator-main {
+        padding-top: 83px;
+    }
+
+    .module1-simulator-main .content-section.active {
+        min-height: calc(100dvh - 83px);
+    }
+
+    .module1-simulator-main .module1-simulator-container {
+        padding-bottom: 16px;
+    }
+}
+
+/* Reserva una fila exclusiva para la retroalimentación y otra para los botones. */
+#sectionNotePractice .note-practice-panel {
+    grid-template-rows: auto minmax(0, 1fr) 34px 36px !important;
+}
+
+#sectionNotePractice .practice-feedback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 34px;
+    min-height: 34px !important;
+    margin: 0 !important;
+    overflow: hidden;
+    text-align: center;
+}
+
+#sectionNotePractice .practice-actions {
+    align-self: end;
+    min-height: 36px;
+    height: 36px;
+    margin: 0 !important;
+}
+
+@media (max-width: 760px) {
+    #sectionNotePractice .note-practice-panel {
+        grid-template-rows: auto minmax(0, 1fr) 30px 34px !important;
+    }
+
+    #sectionNotePractice .practice-feedback {
+        height: 30px;
+        min-height: 30px;
+        font-size: .68rem;
+    }
+
+    #sectionNotePractice .practice-actions {
+        min-height: 34px;
+        height: 34px;
+    }
+}
+
+/* Nueva composición de «Construye las notas musicales». */
+#sectionNotePractice .note-practice-panel {
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+    height: auto;
+    min-height: calc(100dvh - 156px);
+    max-height: none;
+    overflow: visible;
+}
+
+#sectionNotePractice .note-practice-toolbar {
+    justify-content: flex-end;
+}
+
+#sectionNotePractice .note-practice-workspace {
+    display: grid;
+    grid-template-columns: minmax(220px, .78fr) minmax(0, 1.22fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 62px);
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    overflow: visible;
+}
+
+#sectionNotePractice .practice-flute-area {
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: visible;
+}
+
+#sectionNotePractice .practice-flute-area .note-practice-modes {
+    display: flex !important;
+    align-self: stretch;
+    justify-content: center;
+    margin: 0 0 clamp(8px, 1.4vh, 14px);
+}
+
+#sectionNotePractice .practice-flute-area .note-practice-mode {
+    white-space: nowrap;
+}
+
+#sectionNotePractice .practice-fingers-panel {
+    min-width: 0;
+    overflow: visible;
+}
+
+#sectionNotePractice .practice-note-display {
+    display: grid;
+    grid-template-columns: auto auto minmax(54px, auto);
+    align-items: center;
+    justify-content: center;
+    gap: clamp(8px, 1vw, 16px);
+    width: min(100%, 520px);
+    min-height: 64px;
+    margin: 0 auto clamp(12px, 2vh, 20px);
+    padding: 8px 14px;
+    border: 4px solid #fff0a8;
+    border-radius: 22px;
+    background: linear-gradient(110deg, #f2c557 0%, #fff0a8 34%, #f2c557 100%);
+    color: #075044;
+    box-shadow: 0 5px 0 rgba(23, 63, 49, .16);
+}
+
+#sectionNotePractice .practice-note-display-icon {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    border-radius: 14px;
+    background: rgba(255, 249, 232, .72);
+    color: #075044;
+    font-size: 2rem;
+    line-height: 1;
+}
+
+#sectionNotePractice .practice-note-display-label {
+    font-size: clamp(1.05rem, 2vw, 1.55rem);
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+#sectionNotePractice .practice-note-display-value {
+    display: grid;
+    min-width: 60px;
+    min-height: 46px;
+    place-items: center;
+    padding: 0 13px;
+    border-radius: 14px;
+    background: #07594f;
+    color: #fff9e8;
+    font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+    line-height: 1;
+}
+
+#sectionNotePractice .practice-fingers-instruction {
+    margin: 0 0 12px;
+    text-align: center;
+}
+
+#sectionNotePractice .practice-finger-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 2vw, 26px);
+}
+
+#sectionNotePractice .practice-hand-group {
+    min-width: 0;
+    padding: clamp(10px, 1.2vw, 16px);
+    border: 1px solid rgba(218, 241, 222, .42);
+    border-radius: 18px;
+    background: rgba(7, 89, 79, .42);
+}
+
+#sectionNotePractice .practice-hand-group h4 {
+    margin-bottom: 9px;
+    text-align: center;
+}
+
+#sectionNotePractice .practice-flute {
+    position: relative;
+    width: clamp(58px, 6vw, 72px);
+    height: clamp(220px, 36dvh, 286px);
+    flex: 0 0 auto;
+}
+
+#sectionNotePractice .practice-mouthpiece {
+    width: clamp(46px, 4.5vw, 56px);
+    height: clamp(32px, 4.5vh, 40px);
+}
+
+#sectionNotePractice .practice-mouthpiece span {
+    top: 10px;
+    width: clamp(21px, 2.4vw, 27px);
+    height: clamp(14px, 2vh, 18px);
+}
+
+#sectionNotePractice .practice-tube {
+    top: 30px;
+    width: clamp(36px, 3.8vw, 46px);
+    height: calc(100% - 30px);
+    border-radius: 13px 13px 11px 11px;
+}
+
+#sectionNotePractice .practice-hole {
+    width: clamp(22px, 2.3vw, 28px);
+    height: clamp(22px, 2.3vw, 28px);
+    border-width: 3px;
+}
+
+#sectionNotePractice .practice-thumb-hole {
+    left: clamp(-26px, -2vw, -20px);
+}
+
+#sectionNotePractice .practice-flute-caption {
+    width: min(100%, 190px);
+    margin-top: 8px;
+    font-size: clamp(.62rem, .8vw, .72rem);
+}
+
+#sectionNotePractice .practice-note-label {
+    width: clamp(25px, 2.5vw, 31px);
+    height: clamp(21px, 2.1vw, 26px);
+    font-size: clamp(.62rem, .8vw, .78rem);
+}
+
+#sectionNotePractice .practice-note-label-f {
+    left: clamp(-70px, -5.2vw, -54px);
+}
+
+#sectionNotePractice .practice-note-label-e,
+#sectionNotePractice .practice-note-label-d,
+#sectionNotePractice .practice-note-label-c,
+#sectionNotePractice .practice-note-label-b,
+#sectionNotePractice .practice-note-label-a,
+#sectionNotePractice .practice-note-label-g {
+    left: calc(100% + clamp(10px, 1vw, 15px));
+}
+
+@media (max-width: 760px) {
+    #sectionNotePractice .note-practice-panel {
+        min-height: calc(100dvh - 116px);
+        padding: 10px 14px;
+    }
+
+    #sectionNotePractice .note-practice-workspace {
+        grid-template-columns: minmax(130px, .72fr) minmax(0, 1.28fr);
+        gap: 12px;
+    }
+
+    #sectionNotePractice .practice-note-display {
+        grid-template-columns: auto minmax(0, 1fr);
+        min-height: 48px;
+        margin-bottom: 8px;
+        padding: 5px 8px;
+        border-width: 3px;
+        border-radius: 15px;
+    }
+
+    #sectionNotePractice .practice-note-display-icon {
+        display: none;
+    }
+
+    #sectionNotePractice .practice-note-display-label {
+        font-size: .78rem;
+    }
+
+    #sectionNotePractice .practice-note-display-value {
+        min-width: 40px;
+        min-height: 34px;
+        padding: 0 8px;
+        font-size: 1.15rem;
+    }
+
+    #sectionNotePractice .practice-hand-group {
+        padding: 7px 5px;
+        border-radius: 12px;
+    }
+
+    #sectionNotePractice .practice-hand-group h4 {
+        margin-bottom: 5px;
+        font-size: .75rem;
+    }
+
+    #sectionNotePractice .practice-finger-list li {
+        min-height: 25px;
+        padding: 3px 6px;
+        font-size: .62rem;
+    }
+}
+
+/* Ajuste de espacio superior y compactación del panel, sin cambiar sus elementos. */
+#sectionNotePractice .note-practice-panel {
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    min-height: calc(100dvh - 156px);
+    padding-top: clamp(10px, 1.4vh, 16px);
+    padding-bottom: clamp(10px, 1.4vh, 16px);
+}
+
+#sectionNotePractice .note-practice-heading {
+    position: relative;
+    padding-right: clamp(112px, 13vw, 170px);
+}
+
+#sectionNotePractice .note-practice-heading .note-practice-counter {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 0;
+    padding: 5px 10px;
+    font-size: clamp(.64rem, .8vw, .76rem);
+    white-space: nowrap;
+}
+
+#sectionNotePractice .note-practice-workspace {
+    align-items: start;
+    padding-top: clamp(6px, 1vh, 12px);
+}
+
+#sectionNotePractice .practice-note-display {
+    grid-template-columns: auto auto minmax(42px, auto);
+    min-height: 45px;
+    margin-bottom: clamp(8px, 1.2vh, 13px);
+    padding: 5px 10px;
+    border-width: 3px;
+    border-radius: 16px;
+}
+
+#sectionNotePractice .practice-note-display-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    font-size: 1.4rem;
+}
+
+#sectionNotePractice .practice-note-display-label {
+    font-size: clamp(.78rem, 1.4vw, 1.08rem);
+}
+
+#sectionNotePractice .practice-note-display-value {
+    min-width: 42px;
+    min-height: 32px;
+    padding: 0 9px;
+    border-radius: 10px;
+    font-size: clamp(1.05rem, 1.9vw, 1.45rem);
+}
+
+#sectionNotePractice .practice-fingers-instruction {
+    margin-bottom: clamp(7px, 1vh, 11px);
+}
+
+#sectionNotePractice .practice-finger-groups {
+    gap: clamp(9px, 1.4vw, 18px);
+}
+
+#sectionNotePractice .practice-hand-group {
+    padding-top: clamp(8px, 1vh, 12px);
+    padding-bottom: clamp(8px, 1vh, 12px);
+}
+
+#sectionNotePractice .practice-flute-area {
+    transform: translateY(clamp(-8px, -1vh, -3px));
+}
+
+#sectionNotePractice .practice-fingers-panel {
+    transform: translateY(clamp(-8px, -1vh, -3px));
+}
+
+#sectionNotePractice .practice-feedback {
+    min-height: 20px;
+    margin: 2px 0;
+}
+
+#sectionNotePractice .practice-actions {
+    min-height: 34px;
+}
+
+@media (max-width: 760px) {
+    #sectionNotePractice .note-practice-panel {
+        min-height: calc(100dvh - 116px);
+    }
+
+    #sectionNotePractice .note-practice-heading {
+        padding-right: 92px;
+    }
+
+    #sectionNotePractice .note-practice-heading .note-practice-counter {
+        top: 0;
+        padding: 4px 7px;
+        font-size: .58rem;
+    }
+
+    #sectionNotePractice .note-practice-workspace {
+        padding-top: 3px;
+    }
+
+    #sectionNotePractice .practice-note-display {
+        grid-template-columns: minmax(0, 1fr) auto;
+        min-height: 40px;
+        padding: 4px 7px;
+    }
+
+    #sectionNotePractice .practice-note-display-label {
+        font-size: .7rem;
+    }
+
+    #sectionNotePractice .practice-note-display-value {
+        min-width: 36px;
+        min-height: 28px;
+        font-size: 1rem;
+    }
+}
+
+/* Nomenclatura musical en español para las etiquetas de ambos modos. */
+#sectionNotePractice .practice-note-label {
+    width: clamp(38px, 4vw, 50px);
+    min-width: 38px;
+    padding: 0 5px;
+    white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+    #sectionNotePractice .practice-note-label {
+        width: clamp(32px, 9vw, 42px);
+        min-width: 32px;
+        padding: 0 3px;
+        font-size: .58rem;
+    }
+}
+
+/* Título del segundo contenido sin recortar la imagen explicativa. */
+#sectionSequence .flute-sequence-panel {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: clamp(4px, 1vh, 10px);
+    align-items: center;
+    justify-items: center;
+    height: min(calc(100dvh - 156px), calc(52vh + 120px));
+    min-height: 0;
+    padding: clamp(8px, 1.4vh, 16px) clamp(32px, 4vw, 48px);
+    overflow: visible;
+}
+
+#sectionSequence .flute-sequence-title {
+    width: min(100%, 900px);
+    margin: 0;
+    color: #fff9e8;
+    font-size: clamp(1.15rem, 2.1vw, 1.8rem);
+    line-height: 1.1;
+    text-align: center;
+}
+
+#sectionSequence .flute-sequence-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+@media (max-width: 760px) {
+    #sectionSequence .flute-sequence-panel {
+        height: calc(100dvh - 116px);
+        padding: 8px 28px;
+    }
+
+    #sectionSequence .flute-sequence-title {
+        font-size: clamp(.88rem, 3.8vw, 1.15rem);
+    }
+}
+
+/* Distribución vertical del segundo contenido. */
+#sectionSequence .flute-sequence-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+#sectionSequence .flute-sequence-title {
+    flex: 0 0 auto;
+    width: min(100%, 900px);
+    margin: 0 0 clamp(4px, 1vh, 10px);
+    color: #DAF1DE !important;
+    text-align: center;
+}
+
+#sectionSequence .flute-sequence-image {
+    flex: 1 1 auto;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* El tercer contenido comparte la misma presentación vertical y tipografía. */
+#sectionNumericSequence .flute-sequence-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+#sectionNumericSequence .flute-sequence-title {
+    flex: 0 0 auto;
+    width: min(100%, 900px);
+    margin: 0 0 clamp(4px, 1vh, 10px);
+    color: #DAF1DE !important;
+    font-size: clamp(1.15rem, 2.1vw, 1.8rem);
+    line-height: 1.1;
+    text-align: center;
+}
+
+#sectionNumericSequence .flute-sequence-image {
+    flex: 1 1 auto;
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+@media (max-width: 760px) {
+    #sectionNumericSequence .flute-sequence-title {
+        font-size: clamp(.88rem, 3.8vw, 1.15rem);
+    }
+}
+
+/* Presentación de la nota y proporciones finales de la flauta. */
+#sectionNotePractice .practice-note-name {
+    display: block;
+    min-height: 1.25em;
+    margin: 0 0 8px;
+    color: #daf1de !important;
+    font-size: clamp(1rem, 1.8vw, 1.35rem);
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+}
+
+#sectionNotePractice .practice-note-name #practiceNoteName {
+    color: #f2c557 !important;
+    font-size: 1.15em;
+    font-weight: 900;
+}
+
+#sectionNotePractice .practice-flute {
+    width: 72px;
+    height: 252px;
+}
+
+#sectionNotePractice .practice-mouthpiece {
+    width: 54px;
+    height: 38px;
+}
+
+#sectionNotePractice .practice-mouthpiece span {
+    width: 24px;
+    height: 16px;
+    top: 11px;
+}
+
+#sectionNotePractice .practice-tube {
+    width: 44px;
+    height: 220px;
+    top: 30px;
+    border-radius: 13px 13px 11px 11px;
+}
+
+#sectionNotePractice .practice-hole {
+    width: 26px;
+    height: 26px;
+    border-width: 3px;
+}
+
+#sectionNotePractice .practice-thumb-hole {
+    left: -25px;
+}
+
+#sectionNotePractice .practice-note-label {
+    width: 28px;
+    height: 23px;
+    font-size: .72rem;
+}
+
+#sectionNotePractice .practice-note-label-f {
+    left: -68px;
+}
+
+#sectionNotePractice .practice-note-label-e,
+#sectionNotePractice .practice-note-label-d,
+#sectionNotePractice .practice-note-label-c,
+#sectionNotePractice .practice-note-label-b,
+#sectionNotePractice .practice-note-label-a,
+#sectionNotePractice .practice-note-label-g {
+    left: calc(100% + 12px);
+}
+
+@media (max-width: 760px) {
+    #sectionNotePractice .practice-note-name {
+        margin-bottom: 5px;
+        font-size: .92rem;
+    }
+
+    #sectionNotePractice .practice-flute {
+        width: 66px;
+        height: 226px;
+    }
+
+    #sectionNotePractice .practice-mouthpiece {
+        width: 50px;
+        height: 35px;
+    }
+
+    #sectionNotePractice .practice-tube {
+        width: 40px;
+        height: 197px;
+        top: 28px;
+    }
+
+    #sectionNotePractice .practice-hole {
+        width: 23px;
+        height: 23px;
+    }
+
+    #sectionNotePractice .practice-note-label {
+        width: 24px;
+        height: 20px;
+        font-size: .62rem;
+    }
+
+    #sectionNotePractice .practice-note-label-f {
+        left: -57px;
+    }
+
+    #sectionNotePractice .practice-note-label-e,
+    #sectionNotePractice .practice-note-label-d,
+    #sectionNotePractice .practice-note-label-c,
+    #sectionNotePractice .practice-note-label-b,
+    #sectionNotePractice .practice-note-label-a,
+    #sectionNotePractice .practice-note-label-g {
+        left: calc(100% + 9px);
+    }
+}
+
+/* Estilo común de progreso para módulos con toolbar-steps. */
+.toolbar-progress {
+    display: none !important;
+}
+
+.toolbar-steps {
+    position: relative;
+    display: flex;
+    width: 100%;
+    max-width: none;
+    height: 34px;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0;
+    margin: 0;
+    padding: 2px 6%;
+    background: #063c36;
+}
+
+.toolbar-steps .step {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    min-width: 0;
+    flex: 1 1 0;
+    align-items: center;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: rgba(218, 241, 222, .48);
+    opacity: .58;
+    transition: color .35s ease, opacity .35s ease;
+}
+
+.toolbar-steps .step-dot {
+    display: grid;
+    width: 18px;
+    height: 18px;
+    place-items: center;
+    border: 2px solid rgba(218, 241, 222, .44);
+    border-radius: 50%;
+    background: #07594f;
+    color: rgba(218, 241, 222, .7);
+    font-size: .62rem;
+    font-weight: 900;
+}
+
+.toolbar-steps .step span:not(.step-dot) {
+    overflow: hidden;
+    color: inherit;
+    font-size: .54rem;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.toolbar-steps .step.active,
+.toolbar-steps .step.completed {
+    color: #f2c557;
+    opacity: 1;
+}
+
+.toolbar-steps .step.active .step-dot,
+.toolbar-steps .step.completed .step-dot {
+    border-color: #f2c557;
+    background: #f2c557;
+    color: #075044;
+}
+
+.toolbar-steps .step.active .step-dot {
+    box-shadow: 0 0 0 3px rgba(242, 197, 87, .22), 0 0 10px rgba(242, 197, 87, .5);
+    transform: scale(1.12);
+}
+
+.toolbar-steps .step-line {
+    position: relative;
+    z-index: 0;
+    flex: 1 1 0;
+    height: 2px;
+    min-width: 0;
+    margin: 9px 0 0;
+    border-radius: 999px;
+    background: rgba(218, 241, 222, .26);
+    overflow: hidden;
+}
+
+.toolbar-steps .step-line.filled::after {
+    background: #f2c557;
+    animation: none;
+}
+
+@media (max-width: 760px) {
+    .toolbar-steps {
+        height: 27px;
+        padding: 1px 4%;
+    }
+
+    .toolbar-steps .step-dot {
+        width: 15px;
+        height: 15px;
+        font-size: .5rem;
+    }
+
+    .toolbar-steps .step span:not(.step-dot) {
+        font-size: .43rem;
+    }
+
+    .toolbar-steps .step-line {
+        margin-top: 7px;
     }
 }
