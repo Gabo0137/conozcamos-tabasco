@@ -5,7 +5,9 @@ body[data-module="descubrimientos"] .header-inner { max-width: none; padding: 14
 body[data-module="descubrimientos"] .page-title { font-size: clamp(1.2rem,2.3vw,2rem); font-weight: 800; }
 body[data-module="descubrimientos"] .brand { font-size: clamp(.9rem,1.4vw,1.2rem); }
 body[data-module="descubrimientos"] .back svg { width: 42px; height: 42px; fill: #daf1de; }
-body[data-module="descubrimientos"] .experience { max-width: none; height: calc(100svh - 83px); padding: 0; }
+body[data-module="descubrimientos"] .experience { max-width: none; height: calc(100svh - 87px); padding: 0; }
+body[data-module="descubrimientos"] { overflow: hidden; }
+body[data-module="descubrimientos"] .page-end { display: none; }
 body[data-module="descubrimientos"] .discovery-evaluation { display: grid; height: 100%; grid-template-rows: 62px minmax(0,1fr) 58px; background: linear-gradient(rgba(7,52,48,.92),rgba(7,52,48,.96)),url('FondoBeige.png') center/cover; }
 body[data-module="descubrimientos"] .discovery-evaluation[hidden], body[data-module="descubrimientos"] .discovery-result[hidden], body[data-module="descubrimientos"] .discovery-final[hidden] { display: none !important; }
 .discovery-progress { position: relative; padding: 7px clamp(42px,10vw,160px) 0; background: rgba(6,60,54,.98); }
@@ -42,3 +44,38 @@ body[data-module="descubrimientos"] .discovery-evaluation[hidden], body[data-mod
 .discovery-final-shell { display: grid; width: min(100%,1150px); height: min(100%,620px); grid-template-columns: 1.1fr .9fr; align-items: center; overflow: hidden; border: 1px solid rgba(218,241,222,.35); border-radius: 34px; background: linear-gradient(120deg,#084d43,#0d3934); box-shadow: 0 18px 42px rgba(3,31,29,.3); }.discovery-final-copy { padding: clamp(28px,5vw,70px); }.discovery-final-copy h1 { margin: 10px 0 18px; color: #DAF1DE; font-size: clamp(2.2rem,5vw,4.5rem); line-height: .98; }.discovery-final-copy > p:not(.discovery-kicker) { max-width: 600px; color: #daf1de; font-size: clamp(1rem,1.6vw,1.35rem); line-height: 1.4; }.discovery-final-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }.discovery-final-actions button { min-width: 170px; border-radius: 999px; font-weight: 800; }.discovery-secondary { border: 2px solid #daf1de; background: transparent; color: #daf1de; }.discovery-final-art { display: grid; height: 100%; place-items: end center; padding: 12px 25px; }.discovery-final-art img { width: 100%; height: 100%; max-height: 570px; object-fit: contain; object-position: center bottom; }
 body.course-welcome-pending .discovery-evaluation,body.course-welcome-pending .discovery-result,body.course-welcome-pending .discovery-final,body.course-welcome-pending .page-end { display: none !important; }
 @media(max-width:760px){body[data-module="descubrimientos"]{overflow:auto}body[data-module="descubrimientos"] .experience{height:calc(100svh - 73px)}.discovery-progress{padding-left:30px;padding-right:30px}.discovery-progress-track{right:38px;left:38px}.discovery-stage-wrap{padding:8px 40px}.discovery-nav{width:38px;height:38px;font-size:1.6rem}.discovery-prev{left:6px}.discovery-next{right:6px}.visual-options{grid-template-columns:1fr;gap:7px}.visual-options button{min-height:0;display:grid;grid-template-columns:90px 1fr;align-items:center;text-align:left}.visual-options img{height:70px}.materials-board,.flute-evaluation,.rhythm-evaluation{grid-template-columns:1fr;display:grid;gap:10px}.material-targets{grid-template-columns:1fr 1fr}.eval-flute-area{flex-direction:row;justify-content:center}.eval-flute{transform:scale(.8);transform-origin:top center}.eval-flute-status{max-width:none}.rhythm-evaluation img{width:170px;height:100px;margin:auto}.rhythm-hands{justify-content:center}.discovery-eval-footer{font-size:.68rem;gap:7px}.discovery-check{min-width:110px;padding:8px}.discovery-final-shell{height:100%;grid-template-columns:1fr}.discovery-final-copy{padding:24px 22px 4px;text-align:center}.discovery-final-copy h1{font-size:clamp(2rem,9vw,3rem)}.discovery-final-actions{justify-content:center;margin-top:10px}.discovery-final-art{height:40%;padding:0 18px 8px}.discovery-final-art img{height:100%}}
+
+/* Ajustes compactos de la evaluación final: siete etapas y estados visibles. */
+.discovery-progress ol { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.discovery-progress-track { left: calc(clamp(42px, 10vw, 160px) + (100% - 2 * clamp(42px, 10vw, 160px)) / 14); right: calc(clamp(42px, 10vw, 160px) + (100% - 2 * clamp(42px, 10vw, 160px)) / 14); top: 21px; }
+.visual-pair { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 0 !important; background: rgba(218,241,222,.08); }
+.visual-pair img { width: 50%; height: 105px; background: transparent; }
+.visual-options button.is-selected, .choice-list button.is-selected, .sequence-options button.is-selected { border: 2px solid #f2c557; background: rgba(242,197,87,.2); box-shadow: 0 0 0 2px rgba(242,197,87,.15); }
+.visual-options button.is-correct, .choice-list button.is-correct, .sequence-options button.is-correct { border-color: #72d39b; background: rgba(74,178,119,.28); color: #daf1de; }
+.visual-options button.is-incorrect, .choice-list button.is-incorrect, .sequence-options button.is-incorrect { border-color: #e98678; background: rgba(190,66,58,.3); color: #fff4dc; }
+.visual-options button:disabled, .choice-list button:disabled, .sequence-options button:disabled { opacity: 1; }
+.material-chip { padding: 10px 12px; cursor: grab; }
+.material-chip.is-selected { outline: 2px solid #f2c557; background: rgba(242,197,87,.3); }
+.material-chip[hidden] { display: none; }
+.material-target { grid-template-rows: 62px auto minmax(25px, 1fr); }
+.material-target.is-correct { border-color: #72d39b; background: rgba(74,178,119,.28); }
+.material-target.is-incorrect { border-color: #e98678; background: rgba(190,66,58,.3); }
+.material-placements { display: flex; width: 100%; min-height: 25px; flex-wrap: wrap; justify-content: center; gap: 5px; }
+.placed-material { padding: 5px 8px; border: 1px solid #f2c557; border-radius: 9px; background: rgba(242,197,87,.2); color: #daf1de; font-size: .7rem; font-weight: 800; cursor: pointer; }
+.eval-flute { width: 92px; height: 270px; }
+.eval-mouthpiece { left: 19px; width: 54px; }
+.eval-tube { width: 48px; height: 230px; }
+.eval-hole-label { position: absolute; z-index: 2; left: calc(100% + 12px); width: 38px; color: #f2c557; font-size: .62rem; font-weight: 800; line-height: 28px; text-align: left; pointer-events: none; }
+.label-mi { top: 30px; }.label-re { top: 62px; }.label-do { top: 94px; }.label-si { top: 126px; }.label-la { top: 158px; }.label-sol { top: 190px; }.label-fa { top: 9px; left: auto; right: calc(100% + 12px); text-align: right; }
+.eval-flute.is-correct .eval-tube { filter: drop-shadow(0 0 12px rgba(114,211,155,.7)); }.eval-flute.is-incorrect .eval-tube { filter: drop-shadow(0 0 12px rgba(233,134,120,.7)); }
+.sequence-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sequence-options button { padding: 12px 16px; letter-spacing: .12em; }
+.rhythm-evaluation { display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.rhythm-evaluation img { width: 240px; height: 150px; }
+.rhythm-counter { order: 1; }.rhythm-hands { order: 2; justify-content: center; }.rhythm-retry { order: 3; padding: 8px 22px; border: 1px solid #f2c557; border-radius: 999px; background: rgba(242,197,87,.16); color: #f2c557; font-weight: 800; }
+.rhythm-evaluation.is-correct { outline: 2px solid #72d39b; outline-offset: 8px; border-radius: 16px; }.rhythm-evaluation.is-incorrect { outline: 2px solid #e98678; outline-offset: 8px; border-radius: 16px; }
+.discovery-final-copy h1 { color: #fff4dc !important; }
+.discovery-final-art img { max-height: 520px; }
+@media(max-width:760px){.discovery-progress ol{grid-template-columns:repeat(7,minmax(0,1fr))}.discovery-progress li small{font-size:.38rem}.visual-pair img{height:70px}.sequence-options{grid-template-columns:1fr}.eval-hole-label{font-size:.52rem; left:calc(100% + 7px)}.label-fa{left:auto;right:calc(100% + 7px)}.rhythm-evaluation{width:100%}}
+@media(max-width:760px){body[data-module="descubrimientos"]{overflow:hidden}body[data-module="descubrimientos"] .experience{height:calc(100svh - 77px)}.discovery-final-copy h1{color:#fff4dc !important}}
+@media(max-width:760px){.discovery-progress-track{left:calc(30px + (100% - 60px) / 14);right:calc(30px + (100% - 60px) / 14)}}

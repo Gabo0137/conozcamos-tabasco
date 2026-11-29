@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="recorrido.css">
     <script src="recorrido.js" defer></script>
     <link rel="stylesheet" href="cultural-design.css">
-    <link rel="stylesheet" href="descubrimientos-evaluacion.css">
+    <link rel="stylesheet" href="descubrimientos-evaluacion.css?v=7">
 </head>
 <body data-module="descubrimientos">
     <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -33,23 +33,24 @@
                     <li data-eval-step="3"><span>4</span><small>Notas</small></li>
                     <li data-eval-step="4"><span>5</span><small>Zapateado</small></li>
                     <li data-eval-step="5"><span>6</span><small>Valceo</small></li>
+                    <li data-eval-step="6"><span>7</span><small>Tamborilero</small></li>
                 </ol>
             </div>
             <div class="discovery-stage-wrap">
                 <button class="discovery-nav discovery-prev" id="discoveryPrev" type="button" aria-label="Actividad anterior">‹</button>
                 <div class="discovery-stages">
                     <section class="discovery-stage is-active" data-eval-stage="0" aria-labelledby="evalTitle0">
-                        <p class="discovery-kicker">Actividad 1 de 6</p><h2 id="evalTitle0">Los tamborileros</h2>
-                        <p>Selecciona la agrupación tradicional de tamborileros de Tabasco.</p>
+                        <p class="discovery-kicker">Actividad 1 de 7</p><h2 id="evalTitle0">Los tamborileros</h2>
+                        <p>Selecciona los instrumentos que conforman una agrupación tradicional de tamborileros</p>
                         <div class="visual-options" data-answer-group="instruments">
                             <button type="button" data-value="wrong"><img src="Guitarra clásica de madera miel.webp" alt="Guitarra y violín"><span>Guitarra y violín</span></button>
-                            <button type="button" data-value="correct"><img src="Flauta.webp" alt="Flauta de carrizo y tambores"><span>Flauta de carrizo y tambores</span></button>
+                            <button type="button" data-value="correct"><span class="visual-pair"><img src="Flauta.webp" alt="Flauta de carrizo"><img src="Tambor.png" alt="Tambor tradicional"></span><span>Flauta de carrizo y tambores</span></button>
                             <button type="button" data-value="wrong"><img src="marimba.png" alt="Marimba y trompeta"><span>Marimba y trompeta</span></button>
                         </div>
                     </section>
 
                     <section class="discovery-stage" data-eval-stage="1" aria-labelledby="evalTitle1" hidden>
-                        <p class="discovery-kicker">Actividad 2 de 6</p><h2 id="evalTitle1">Patrimonio cultural</h2>
+                        <p class="discovery-kicker">Actividad 2 de 7</p><h2 id="evalTitle1">Patrimonio cultural</h2>
                         <p>¿Por qué es importante preservar la música de los tamborileros?</p>
                         <div class="choice-list" data-answer-group="heritage">
                             <button type="button" data-value="wrong">Porque solo sirve para acompañar fiestas.</button>
@@ -59,7 +60,7 @@
                     </section>
 
                     <section class="discovery-stage" data-eval-stage="2" aria-labelledby="evalTitle2" hidden>
-                        <p class="discovery-kicker">Actividad 3 de 6</p><h2 id="evalTitle2">Materiales de los instrumentos</h2>
+                        <p class="discovery-kicker">Actividad 3 de 7</p><h2 id="evalTitle2">Materiales de los instrumentos</h2>
                         <p>Arrastra cada material hacia el instrumento que corresponde.</p>
                         <div class="materials-board">
                             <div class="material-bank" aria-label="Materiales para relacionar">
@@ -69,23 +70,23 @@
                                 <button class="material-chip" draggable="true" data-material="piel">Piel de venado</button>
                             </div>
                             <div class="material-targets">
-                                <div class="material-target" data-instrument="flauta"><img src="Carrizo Cera.png" alt="Flauta de carrizo"><strong>Flauta</strong><span>Coloca aquí sus materiales</span></div>
-                                <div class="material-target" data-instrument="tambor"><img src="material_Tambor.png" alt="Tambor tradicional"><strong>Tambor</strong><span>Coloca aquí sus materiales</span></div>
+                                <div class="material-target" data-instrument="flauta"><img src="Flauta.webp" alt="Flauta de carrizo"><strong>Flauta</strong><div class="material-placements" aria-label="Materiales colocados"></div></div>
+                                <div class="material-target" data-instrument="tambor"><img src="Tambor.png" alt="Tambor tradicional"><strong>Tambor</strong><div class="material-placements" aria-label="Materiales colocados"></div></div>
                             </div>
                         </div>
                     </section>
 
                     <section class="discovery-stage" data-eval-stage="3" aria-labelledby="evalTitle3" hidden>
-                        <p class="discovery-kicker">Actividad 4 de 6</p><h2 id="evalTitle3">Notas musicales</h2>
+                        <p class="discovery-kicker">Actividad 4 de 7</p><h2 id="evalTitle3">Notas musicales</h2>
                         <p>Construye la nota solicitada tapando o destapando los orificios.</p>
                         <div class="flute-evaluation">
-                            <div class="eval-flute-area"><strong>Nota a construir: LA</strong><div class="eval-flute" role="group" aria-label="Orificios de la flauta para construir LA"><div class="eval-mouthpiece"></div><div class="eval-tube"><button type="button" data-hole="thumb" aria-label="Orificio posterior"></button><button type="button" data-hole="0" aria-label="Orificio 1"></button><button type="button" data-hole="1" aria-label="Orificio 2"></button><button type="button" data-hole="2" aria-label="Orificio 3"></button><button type="button" data-hole="3" aria-label="Orificio 4"></button><button type="button" data-hole="4" aria-label="Orificio 5"></button><button type="button" data-hole="5" aria-label="Orificio 6"></button></div></div></div>
+                            <div class="eval-flute-area"><strong>Nota a construir: LA</strong><div class="eval-flute" role="group" aria-label="Orificios de la flauta para construir LA"><div class="eval-mouthpiece"></div><div class="eval-tube"><span class="eval-hole-label label-fa">FA</span><span class="eval-hole-label label-mi">MI</span><span class="eval-hole-label label-re">RE</span><span class="eval-hole-label label-do">DO</span><span class="eval-hole-label label-si">SI</span><span class="eval-hole-label label-la">LA</span><span class="eval-hole-label label-sol">SOL</span><button type="button" data-hole="thumb" aria-label="Orificio posterior"></button><button type="button" data-hole="0" aria-label="Orificio 1"></button><button type="button" data-hole="1" aria-label="Orificio 2"></button><button type="button" data-hole="2" aria-label="Orificio 3"></button><button type="button" data-hole="3" aria-label="Orificio 4"></button><button type="button" data-hole="4" aria-label="Orificio 5"></button><button type="button" data-hole="5" aria-label="Orificio 6"></button></div></div></div>
                             <div class="eval-flute-status"><span>Orificios interactivos</span><small>La digitación no se muestra durante la evaluación.</small></div>
                         </div>
                     </section>
 
                     <section class="discovery-stage" data-eval-stage="4" aria-labelledby="evalTitle4" hidden>
-                        <p class="discovery-kicker">Actividad 5 de 6</p><h2 id="evalTitle4">Toque zapateado</h2>
+                        <p class="discovery-kicker">Actividad 5 de 7</p><h2 id="evalTitle4">Toque zapateado</h2>
                         <p>Identifica la secuencia correcta del zapateado.</p>
                         <div class="sequence-options" data-answer-group="zapateado">
                             <button type="button" data-value="wrong">D – I – D | D – I – I | D – I – D – I – D – I</button>
@@ -96,12 +97,23 @@
                     </section>
 
                     <section class="discovery-stage" data-eval-stage="5" aria-labelledby="evalTitle5" hidden>
-                        <p class="discovery-kicker">Actividad 6 de 6</p><h2 id="evalTitle5">Toque valceo</h2>
+                        <p class="discovery-kicker">Actividad 6 de 7</p><h2 id="evalTitle5">Toque valceo</h2>
                         <p>Ejecuta los 12 golpes del valceo con las manos indicadas.</p>
                         <div class="rhythm-evaluation">
                             <img src="TamborToque-tambor-nuevo.png" alt="Tambor tradicional">
                             <div class="rhythm-counter" id="evalRhythmCounter">0 de 12 golpes</div>
-                            <div class="rhythm-hands"><button type="button" data-rhythm-hand="D">D<small>Derecha</small></button><button type="button" data-rhythm-hand="I">I<small>Izquierda</small></button></div>
+                            <div class="rhythm-hands"><button type="button" data-rhythm-hand="I">I<small>Izquierda</small></button><button type="button" data-rhythm-hand="D">D<small>Derecha</small></button></div>
+                            <button type="button" class="rhythm-retry" id="rhythmRetry">Reintentar</button>
+                        </div>
+                    </section>
+
+                    <section class="discovery-stage" data-eval-stage="6" aria-labelledby="evalTitle6" hidden>
+                        <p class="discovery-kicker">Actividad 7 de 7</p><h2 id="evalTitle6">Día del Tamborilero Tabasqueño</h2>
+                        <p>¿Cuándo se celebra el Día del Tamborilero Tabasqueño?</p>
+                        <div class="choice-list" data-answer-group="tamborilero-day">
+                            <button type="button" data-value="correct">5 de marzo</button>
+                            <button type="button" data-value="wrong">15 de septiembre</button>
+                            <button type="button" data-value="wrong">20 de noviembre</button>
                         </div>
                     </section>
                 </div>
@@ -119,6 +131,6 @@
         </section>
     </main>
     <footer class="page-end">Conozcamos Tabasco · Explora a tu ritmo</footer>
-    <script src="descubrimientos-evaluacion.js" defer></script>
+    <script src="descubrimientos-evaluacion.js?v=7" defer></script>
 </body>
 </html>

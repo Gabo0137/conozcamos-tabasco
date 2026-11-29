@@ -14,12 +14,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const result = document.getElementById('discoveryResult');
     const final = document.getElementById('discoveryFinal');
     const retry = document.getElementById('discoveryRetry');
+    const rhythmRetry = document.getElementById('rhythmRetry');
     const rhythmCounter = document.getElementById('evalRhythmCounter');
     const rhythmImage = document.querySelector('.rhythm-evaluation img');
     const expectedValceo = Array(6).fill(['D', 'I']).flat();
     const targetLA = { thumb: 'covered', front: Array(6).fill('covered') };
-    const answers = Array(6).fill(false);
-    const records = Array.from({ length: 6 }, () => ({ attempts: 0, errors: 0, correct: false, startedAt: Date.now(), elapsed: 0 }));
+    const answers = Array(7).fill(false);
+    const records = Array.from({ length: 7 }, () => ({ attempts: 0, errors: 0, correct: false, startedAt: Date.now(), elapsed: 0 }));
     let current = 0;
     let selectedValue = null;
     let selectedMaterial = null;
@@ -31,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let finished = false;
 
     function updateProgress() {
-        const percentage = Math.round((current / stages.length) * 100);
+        const percentage = Math.round((current / Math.max(1, stages.length - 1)) * 100);
         progress.setAttribute('aria-valuenow', String(percentage));
         progressFill.style.width = `${percentage}%`;
         progressSteps.forEach((step, index) => {
@@ -46,11 +47,14 @@ document.addEventListener('DOMContentLoaded', () => {
         materialPlacements = { flauta: [], tambor: [] };
         document.querySelectorAll('.discovery-stage button').forEach(button => button.classList.remove('is-selected'));
         document.querySelectorAll('.material-target').forEach(target => {
-            target.classList.remove('is-filled');
+            target.classList.remove('is-filled','is-correct','is-incorrect');
             target.querySelectorAll('.placed-material').forEach(item => item.remove());
         });
+        document.querySelectorAll('.material-chip').forEach(chip => { chip.hidden = false; chip.classList.remove('is-selected'); });
         fluteState = { thumb: 'open', front: Array(6).fill('open') };
         document.querySelectorAll('.eval-tube button').forEach(button => button.classList.remove('is-covered'));
+        document.querySelector('.eval-flute')?.classList.remove('is-correct','is-incorrect');
+        document.querySelector('.rhythm-evaluation')?.classList.remove('is-correct','is-incorrect');
         rhythmPlayed = [];
         rhythmAttemptOpen = false;
         rhythmAudio?.pause();
@@ -59,6 +63,8 @@ document.addEventListener('DOMContentLoaded', () => {
         rhythmImage?.classList.remove('is-hit');
         if (rhythmCounter) rhythmCounter.textContent = '0 de 12 golpes';
         check.disabled = current === 5;
+        check.dataset.advance = 'false';
+        check.textContent = 'Comprobar';
     }
 
     function showStage(index) {
@@ -77,17 +83,35 @@ document.addEventListener('DOMContentLoaded', () => {
         window.scrollTo(0, 0);
     }
 
-    function advance(correct) {
+    function advanceStage() {
+        if (!answers[current]) return;
+        if (current === stages.length - 1) {
+            const score = answers.filter(Boolean).length;
+            if (score === stages.length) showFinal(score); else showResult(score);
+            return;
+        }
+        showStage(current + 1);
+    }
+
+    function markChecked(correct) {
         const record = records[current];
         record.correct = correct;
         record.elapsed = Date.now() - record.startedAt;
         answers[current] = correct;
-        if (current === stages.length - 1) {
-            const score = answers.filter(Boolean).length;
-            if (score >= 5) showFinal(score); else showResult(score);
-            return;
+        if (correct) {
+            check.dataset.advance = 'true';
+            check.textContent = current === stages.length - 1 ? 'Finalizar evaluación' : 'Siguiente actividad';
+            check.disabled = false;
+            next.disabled = false;
+            status.textContent = 'Respuesta correcta. Continúa con la siguiente actividad.';
+        } else {
+            record.errors += 1;
+            check.dataset.advance = 'false';
+            check.textContent = 'Comprobar';
+            check.disabled = false;
+            next.disabled = true;
+            status.textContent = 'Respuesta incorrecta. Puedes reintentar.';
         }
-        showStage(current + 1);
     }
 
     function checkStandardActivity() {
@@ -95,39 +119,49 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!group || selectedValue === null) return;
         records[current].attempts += 1;
         const correct = selectedValue === 'correct';
-        if (!correct) records[current].errors += 1;
-        advance(correct);
+        const selected = group.querySelector('.is-selected');
+        selected?.classList.add(correct ? 'is-correct' : 'is-incorrect');
+        group.querySelectorAll('button').forEach(button => { button.disabled = correct; });
+        markChecked(correct);
     }
 
     function checkMaterials() {
         if (materialPlacements.flauta.length + materialPlacements.tambor.length < 4) return;
         records[current].attempts += 1;
         const correct = materialPlacements.flauta.includes('carrizo') && materialPlacements.flauta.includes('cera') && materialPlacements.tambor.includes('cedro') && materialPlacements.tambor.includes('piel');
-        if (!correct) records[current].errors += 1;
-        advance(correct);
+        document.querySelectorAll('.material-target').forEach(target => target.classList.toggle('is-correct', correct));
+        document.querySelectorAll('.material-target').forEach(target => target.classList.toggle('is-incorrect', !correct));
+        markChecked(correct);
     }
 
     function checkFlute() {
         records[current].attempts += 1;
-        const correct = fluteState.thumb === targetLA.thumb && fluteState.front.every((state, index) => state === targetLA.front[index]);
-        if (!correct) records[current].errors += 1;
-        advance(correct);
+        const thumbCovered = document.querySelector('.eval-tube button[data-hole="thumb"]')?.classList.contains('is-covered');
+        const frontCovered = [...document.querySelectorAll('.eval-tube button[data-hole]:not([data-hole="thumb"])')].map(button => button.classList.contains('is-covered'));
+        const correct = thumbCovered === (targetLA.thumb === 'covered') && frontCovered.length === targetLA.front.length && frontCovered.every(Boolean);
+        document.querySelector('.eval-flute')?.classList.toggle('is-correct', correct);
+        document.querySelector('.eval-flute')?.classList.toggle('is-incorrect', !correct);
+        markChecked(correct);
     }
 
     function checkRhythm() {
         if (rhythmPlayed.length !== expectedValceo.length) return;
         records[current].attempts += 1;
         const correct = rhythmPlayed.every((hand, index) => hand === expectedValceo[index]);
-        if (!correct) records[current].errors += 1;
-        advance(correct);
+        document.querySelector('.rhythm-evaluation')?.classList.toggle('is-correct', correct);
+        document.querySelector('.rhythm-evaluation')?.classList.toggle('is-incorrect', !correct);
+        markChecked(correct);
     }
 
     function selectButton(button) {
-        button.closest('[data-answer-group]')?.querySelectorAll('button').forEach(item => item.classList.remove('is-selected'));
+        const group = button.closest('[data-answer-group]');
+        group?.querySelectorAll('button').forEach(item => item.classList.remove('is-selected','is-correct','is-incorrect'));
+        group?.querySelectorAll('button').forEach(item => { item.disabled = false; });
         button.classList.add('is-selected');
         selectedValue = button.dataset.value;
         check.disabled = false;
         next.disabled = false;
+        status.textContent = 'Respuesta seleccionada. Presiona «Comprobar».';
     }
 
     document.querySelectorAll('[data-answer-group] button').forEach(button => button.addEventListener('click', () => selectButton(button)));
@@ -137,16 +171,40 @@ document.addEventListener('DOMContentLoaded', () => {
         Object.values(materialPlacements).forEach(list => { const index = list.indexOf(material); if (index >= 0) list.splice(index, 1); });
         const list = materialPlacements[target.dataset.instrument];
         if (!list.includes(material)) list.push(material);
+        document.querySelectorAll('.material-target').forEach(item => {
+            item.classList.toggle('is-filled', materialPlacements[item.dataset.instrument].length > 0);
+            item.classList.remove('is-correct', 'is-incorrect');
+        });
         target.classList.add('is-filled');
         let placed = target.querySelector(`[data-placed-material="${material}"]`);
-        if (!placed) { placed = document.createElement('span'); placed.className = 'placed-material'; placed.dataset.placedMaterial = material; placed.textContent = material === 'carrizo' ? 'Carrizo' : material === 'cera' ? 'Cera de abeja' : material === 'cedro' ? 'Madera de cedro' : 'Piel de venado'; target.append(placed); }
+        if (!placed) {
+            placed = document.createElement('button');
+            placed.type = 'button';
+            placed.className = 'placed-material';
+            placed.dataset.placedMaterial = material;
+            placed.textContent = material === 'carrizo' ? 'Carrizo' : material === 'cera' ? 'Cera de abeja' : material === 'cedro' ? 'Madera de cedro' : 'Piel de venado';
+            placed.addEventListener('click', event => {
+                event.stopPropagation();
+                selectedMaterial = material;
+                Object.values(materialPlacements).forEach(items => { const index = items.indexOf(material); if (index >= 0) items.splice(index, 1); });
+                placed.remove();
+                target.classList.toggle('is-filled', target.querySelectorAll('.placed-material').length > 0);
+                const sourceChip = document.querySelector(`.material-chip[data-material="${material}"]`);
+                if (sourceChip) { sourceChip.hidden = false; sourceChip.classList.add('is-selected'); }
+                check.disabled = true;
+                next.disabled = true;
+            });
+            target.querySelector('.material-placements')?.append(placed);
+        }
+        const sourceChip = document.querySelector(`.material-chip[data-material="${material}"]`);
+        if (sourceChip) { sourceChip.hidden = true; sourceChip.classList.remove('is-selected'); }
         selectedMaterial = null;
         check.disabled = materialPlacements.flauta.length + materialPlacements.tambor.length < 4;
         next.disabled = check.disabled;
     }
 
     document.querySelectorAll('.material-chip').forEach(chip => {
-        chip.addEventListener('click', () => { selectedMaterial = chip.dataset.material; document.querySelectorAll('.material-chip').forEach(item => item.classList.remove('is-selected')); chip.classList.add('is-selected'); });
+        chip.addEventListener('click', () => { selectedMaterial = chip.dataset.material; document.querySelectorAll('.material-chip').forEach(item => item.classList.remove('is-selected')); chip.classList.add('is-selected'); status.textContent = 'Material seleccionado. Elige un recuadro.'; });
         chip.addEventListener('dragstart', event => event.dataTransfer.setData('text/plain', chip.dataset.material));
     });
     document.querySelectorAll('.material-target').forEach(target => {
@@ -184,11 +242,21 @@ document.addEventListener('DOMContentLoaded', () => {
         next.disabled = check.disabled;
     }));
 
+    rhythmRetry?.addEventListener('click', () => {
+        rhythmPlayed = [];
+        rhythmAttemptOpen = false;
+        rhythmCounter.textContent = '0 de 12 golpes';
+        check.disabled = true;
+        next.disabled = true;
+        document.querySelector('.rhythm-evaluation')?.classList.remove('is-correct','is-incorrect');
+        status.textContent = 'Secuencia reiniciada. Ejecuta los 12 golpes.';
+    });
+
     function showResult(score) {
         evaluation.hidden = true;
         result.hidden = false;
         document.getElementById('discoveryResultTitle').textContent = 'Evaluación no aprobada';
-        document.getElementById('discoveryResultText').textContent = `Obtuviste ${score} de 6 respuestas correctas. Necesitas al menos 5 para aprobar.`;
+        document.getElementById('discoveryResultText').textContent = `Obtuviste ${score} de 7 respuestas correctas. Debes completar correctamente todas las actividades para aprobar.`;
     }
 
     function showFinal(score) {
@@ -205,8 +273,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     check.addEventListener('click', () => {
+        const activeIndex = stages.findIndex(stage => !stage.hidden);
+        if (activeIndex >= 0) current = activeIndex;
+        if (check.dataset.advance === 'true') { advanceStage(); return; }
         if (current === 2) checkMaterials();
-        else if (current === 3) checkFlute();
+        else if (current === 3) {
+            const holes = [...document.querySelectorAll('.eval-tube button')];
+            const correct = holes.length === 7 && holes.every(hole => hole.classList.contains('is-covered'));
+            document.querySelector('.eval-flute')?.classList.toggle('is-correct', correct);
+            document.querySelector('.eval-flute')?.classList.toggle('is-incorrect', !correct);
+            markChecked(correct);
+        }
         else if (current === 5) checkRhythm();
         else checkStandardActivity();
     });
