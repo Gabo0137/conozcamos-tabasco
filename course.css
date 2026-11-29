@@ -605,19 +605,24 @@ button {
 }
 
 .welcome-video-dialog {
-    width: min(92vw, 960px);
+    position: fixed;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    width: min(65vw, 960px);
     max-width: 960px;
+    max-height: calc(100vh - 32px);
     padding: 0;
     border: 0;
     border-radius: 24px;
     background: #063c36;
     color: #fff9e8;
     box-shadow: 0 24px 80px rgba(0,0,0,.5);
+    overflow: hidden;
 }
 
-.welcome-video-dialog::backdrop { background: rgba(0,0,0,.58); }
-.welcome-video-shell { position: relative; padding: clamp(18px,3vw,34px); }
-.welcome-video-shell h2 { margin: 0 0 16px; color: #daf1de; text-align: center; font-size: clamp(1.2rem,2.8vw,2rem); }
+.welcome-video-dialog::backdrop { background: rgba(0,0,0,.45); }
+.welcome-video-shell { position: relative; display: flex; width: 100%; padding: 54px clamp(12px,2vw,22px) clamp(12px,2vw,22px); box-sizing: border-box; }
 .welcome-video-frame { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px; background: #031f1d; }
 .welcome-video-frame > div,.welcome-video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
 .welcome-video-close { position: absolute; top: 10px; right: 12px; z-index: 2; width: 42px; min-height: 42px; padding: 0; border: 2px solid #f2c557; border-radius: 50%; background: #07594f; color: #fff9e8; font-size: 1.6rem; line-height: 1; }
@@ -628,8 +633,7 @@ body.welcome-video-open { overflow: hidden; }
     .hero-welcome-visual { width: min(100%, 280px); height: 220px; min-height: 220px; font-size: 7rem; }
     .hero-welcome-visual img { width: 86%; height: 86%; }
     .welcome-video-dialog { width: calc(100vw - 24px); border-radius: 18px; }
-    .welcome-video-shell { padding: 18px 12px 12px; }
-    .welcome-video-shell h2 { padding-inline: 38px; }
+    .welcome-video-shell { padding: 54px 12px 12px; }
 }
 
 @keyframes heroVideoIn {
