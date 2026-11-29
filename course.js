@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ===== Nav Link Active State =====
     const navLinks = document.querySelectorAll('.nav-link');
-    const sections = ['bienvenida', 'mapa', 'juegos'];
+    const sections = ['bienvenida', 'mapa'];
 
     function updateActiveNav() {
         const scrollY = window.scrollY + 120;
@@ -228,8 +228,5 @@ document.addEventListener('DOMContentLoaded', () => {
             window.location.href = url;
         }
     }
-
-    const btnJuegos = document.getElementById('btnJuegos');
-    if (btnJuegos) btnJuegos.addEventListener('click', () => navigateWithSound('games.html'));
 
 });

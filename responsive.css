@@ -54,7 +54,6 @@ button,a,input,select,textarea{max-width:100%}
   .map-section{padding-top:48px!important;padding-bottom:48px!important}
   .map-section .map-container,.map-section>div:last-child{max-width:100%;overflow:hidden}
   .map-section .pin-label{max-width:130px;font-size:12px}
-  .games-banner-section{padding-bottom:48px!important}
   .footer-grid{grid-template-columns:1fr;gap:22px;text-align:center}
   .footer-about,.footer-creator,.footer-links-col{min-width:0}
   .footer-links{justify-content:center}

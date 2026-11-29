@@ -241,10 +241,6 @@ button,.action{transition:background-color .18s ease,box-shadow .18s ease}
 .route-card-number{color:#93600c}
 .route-card-action{background:var(--forest);border-radius:30px}
 .route-card-action:hover{background:var(--forest-deep)}
-.games-banner-section{padding-top:20px!important;background:var(--cream)}
-.games-banner-section .video-glow{display:none}
-.games-banner-section .container>div>div:last-child{background:var(--forest)!important;border-radius:35px 10px 35px 10px!important;box-shadow:none!important;color:#fff8e6}
-.games-banner-section #btnJuegos{background:var(--gold)!important;color:var(--forest-deep)!important;border-radius:30px!important}
 .footer{background:var(--forest-deep);color:#e9efdf}
 .footer .footer-wave{color:var(--forest-deep)}
 .footer .brand-name{color:#fff8e5}

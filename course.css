@@ -1401,7 +1401,6 @@ body.welcome-avatar-active #heroAvatarCanvas {
 .route-card-action{display:flex;justify-content:space-between;gap:16px;padding:12px 17px;min-height:44px;background:#215d43;color:#fff;border-radius:12px;margin-top:auto;text-decoration:none;font-weight:600}
 .cultural-route .module-topics{margin-bottom:24px}
 .route-card-action:hover{background:#17472f}
-.games-banner-section{overflow:clip}
 .route-card-action:focus-visible,.map-section .pin-btn:focus-visible{outline:3px solid #d49342;outline-offset:5px}
 .map-section .pin-label{opacity:1;transform:none;white-space:normal;max-width:185px;text-align:center;line-height:1.3}
 .map-section .pin-pulse{display:none}
@@ -1420,13 +1419,11 @@ body.welcome-avatar-active #heroAvatarCanvas {
  .map-section .pin-btn{position:relative;left:auto!important;top:auto!important;transform:none;flex-direction:row;gap:16px;min-height:60px}
  .map-section .pin-label{margin:0;font-size:1rem;max-width:none;flex:1;text-align:left;min-height:44px;display:flex;align-items:center}
  .map-section .pin-circle{width:48px;height:48px;flex-shrink:0;font-size:1.1rem}
- .games-banner-section .container>div>div>div{min-width:0!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* Welcome screen occupies the complete viewport until the route is requested. */
 body.welcome-pending #mapa,
-body.welcome-pending #juegos,
 body.welcome-pending #footer{display:none!important}
 [hidden]{display:none!important}
 .hero{height:100svh;min-height:100svh;padding-top:88px;padding-bottom:42px}
