@@ -131,7 +131,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnExplorar = document.getElementById('btnExplorar');
     const btnIniciarRecorrido = document.getElementById('btnIniciarRecorrido');
     const welcomeVideoDialog = document.getElementById('welcomeVideoDialog');
-    const welcomeVideoClose = document.getElementById('welcomeVideoClose');
     const welcomeYouTubePlayer = document.getElementById('welcomeYouTubePlayer');
     const welcomeVideoId = 'P5B9WJP7zTg';
     let welcomePlayer = null;
@@ -158,8 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (welcomePlayer?.stopVideo) welcomePlayer.stopVideo();
         if (welcomeVideoDialog?.open) welcomeVideoDialog.close();
         document.body.classList.remove('welcome-video-open');
-        btnIniciarRecorrido.hidden = false;
-        btnIniciarRecorrido.focus();
+        void enterRoute();
     }
 
     async function openWelcomeVideo() {
@@ -182,8 +180,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     btnExplorar?.addEventListener('click', () => { void openWelcomeVideo(); });
-    welcomeVideoClose?.addEventListener('click', finishWelcomeVideo);
-    welcomeVideoDialog?.addEventListener('cancel', event => { event.preventDefault(); finishWelcomeVideo(); });
+    welcomeVideoDialog?.addEventListener('cancel', event => { event.preventDefault(); });
     welcomeVideoDialog?.addEventListener('close', () => document.body.classList.remove('welcome-video-open'));
 
     btnIniciarRecorrido?.addEventListener('click', event => {
