@@ -233,6 +233,7 @@ button,.action{transition:background-color .18s ease,box-shadow .18s ease}
 .hero #btnExplorar{background:var(--gold);color:var(--forest-deep);border-radius:30px;box-shadow:none}
 .hero #btnVerVideoBienvenida{border-radius:30px}
 .map-section{border-top:12px solid var(--gold);padding-top:80px!important;padding-bottom:80px!important}
+.map-section h2{color:#FFF4DC!important}
 .map-section .pin-circle{background:var(--forest)!important;box-shadow:0 8px 18px #042f3350!important;border-color:#f2c557!important}
 .map-section .pin-label{background:var(--cream);color:var(--forest);border-radius:8px}
 .cultural-route{background:var(--cream)!important;padding-top:80px}
