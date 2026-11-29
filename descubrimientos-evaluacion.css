@@ -171,3 +171,21 @@ body[data-module="descubrimientos"] .discovery-evaluation { grid-template-rows: 
 .flute-legend i { display: inline-block; width: 15px; height: 15px; border-radius: 50%; background: #123d35; }
 .flute-legend .legend-covered { background: #f4c453; border: 2px solid #c99c25; }
 @media(max-width:760px){.discovery-stage[data-eval-stage="3"] .flute-evaluation{grid-template-columns:1fr;gap:10px}.discovery-stage[data-eval-stage="3"] .eval-flute-area,.discovery-stage[data-eval-stage="3"] .eval-flute-status{grid-column:1}.discovery-stage[data-eval-stage="3"] .eval-flute-status{grid-row:2;text-align:center}.flute-legend{justify-content:center}.discovery-stage[data-eval-stage="3"] .eval-flute{transform:scale(.86);transform-origin:top center;margin-bottom:-34px}}
+
+/* Nueva sección independiente de la flauta para la evaluación. */
+.flute-assessment-stage { grid-template-rows: auto auto minmax(0,1fr) auto !important; }
+.flute-assessment-layout { display: grid; width: min(100%, 900px); min-height: 0; grid-template-columns: minmax(300px, .95fr) minmax(260px, .8fr); align-self: stretch !important; align-items: center; gap: 28px 58px; }
+.flute-assessment-visual { display: flex; min-height: 0; align-items: center; flex-direction: column; justify-content: center; gap: 12px; }
+.flute-assessment-note { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 230px; padding: 9px 18px; border: 3px solid #fff0a8; border-radius: 16px; background: linear-gradient(135deg,#ffe18a,#f4c453); color: #075044; font-size: 1.05rem; font-weight: 800; box-shadow: 0 4px 0 rgba(201,156,37,.3); }
+.flute-assessment-note span:first-child { font-size: 1.5rem; line-height: 1; }.flute-assessment-note strong { font-size: 1.3rem; }
+.flute-assessment-stage .eval-flute { width: 150px; height: 285px; padding-top: 34px; }
+.flute-assessment-stage .eval-mouthpiece { left: 48px; width: 54px; height: 36px; }
+.flute-assessment-stage .eval-tube { width: 48px; height: 240px; }
+.flute-assessment-stage .eval-hole-label { color: #123d35; pointer-events: auto; cursor: pointer; }
+.flute-assessment-stage .eval-tube button { background: #123d35; border-color: #123d35; cursor: pointer; }
+.flute-assessment-stage .eval-tube button.is-covered { background: #f4c453; border-color: #fff0a8; box-shadow: 0 0 0 2px #c99c25, 0 0 10px rgba(244,196,83,.55); }
+.flute-assessment-info { align-self: center; color: #123d35; font-size: 1rem; text-align: left; }
+.flute-assessment-info > strong { display: block; margin-bottom: 10px; font-size: 1.25rem; }.flute-assessment-info p { margin: 0; color: #123d35; font-weight: 600; }
+.flute-assessment-legend { display: flex; flex-wrap: wrap; gap: 12px 18px; margin-top: 18px; color: #123d35; font-size: .85rem; font-weight: 700; }
+.flute-assessment-legend span { display: inline-flex; align-items: center; gap: 7px; }.flute-assessment-legend i { width: 16px; height: 16px; border-radius: 50%; background: #123d35; }.flute-assessment-legend .legend-covered { background: #f4c453; border: 2px solid #c99c25; }
+@media(max-width:760px){.flute-assessment-layout{grid-template-columns:1fr;gap:10px}.flute-assessment-info{text-align:center}.flute-assessment-legend{justify-content:center;margin-top:8px}.flute-assessment-stage .eval-flute{transform:scale(.82);transform-origin:top center;margin-bottom:-48px}}
