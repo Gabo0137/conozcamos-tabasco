@@ -78,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
         previous.disabled = current === 0;
         next.disabled = true;
         check.hidden = false;
-        status.textContent = 'Selecciona una respuesta para continuar.';
+        status.textContent = '';
         updateProgress();
         window.scrollTo(0, 0);
     }
@@ -161,7 +161,6 @@ document.addEventListener('DOMContentLoaded', () => {
         selectedValue = button.dataset.value;
         check.disabled = false;
         next.disabled = false;
-        status.textContent = 'Respuesta seleccionada. Presiona «Comprobar».';
     }
 
     document.querySelectorAll('[data-answer-group] button').forEach(button => button.addEventListener('click', () => selectButton(button)));
@@ -204,7 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     document.querySelectorAll('.material-chip').forEach(chip => {
-        chip.addEventListener('click', () => { selectedMaterial = chip.dataset.material; document.querySelectorAll('.material-chip').forEach(item => item.classList.remove('is-selected')); chip.classList.add('is-selected'); status.textContent = 'Material seleccionado. Elige un recuadro.'; });
+        chip.addEventListener('click', () => { selectedMaterial = chip.dataset.material; document.querySelectorAll('.material-chip').forEach(item => item.classList.remove('is-selected')); chip.classList.add('is-selected'); });
         chip.addEventListener('dragstart', event => event.dataTransfer.setData('text/plain', chip.dataset.material));
     });
     document.querySelectorAll('.material-target').forEach(target => {
