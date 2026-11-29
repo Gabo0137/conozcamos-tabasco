@@ -624,6 +624,8 @@ button {
     overflow: hidden;
 }
 
+.welcome-video-dialog:not([open]) { display: none; }
+
 .welcome-video-dialog::backdrop { background: rgba(0,0,0,.45); }
 #welcomeYouTubePlayer { width: min(60vw, 960px); aspect-ratio: 16 / 9; overflow: hidden; }
 #welcomeYouTubePlayer iframe { display: block; width: 100%; height: 100%; border: 0; }
