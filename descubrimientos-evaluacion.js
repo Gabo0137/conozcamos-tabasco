@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const previous = document.getElementById('discoveryPrev');
     const next = document.getElementById('discoveryNext');
     const check = document.getElementById('discoveryCheck');
+    const controls = document.getElementById('discoveryControls');
     const status = document.getElementById('discoveryAttemptStatus');
     const result = document.getElementById('discoveryResult');
     const final = document.getElementById('discoveryFinal');
@@ -74,6 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
             stage.hidden = stageIndex !== current;
             stage.classList.toggle('is-active', stageIndex === current);
         });
+        stages[current].append(controls);
         resetCurrentActivity();
         previous.disabled = current === 0;
         next.disabled = true;
