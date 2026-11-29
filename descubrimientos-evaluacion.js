@@ -303,7 +303,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!name?.trim()) return;
         const date = new Intl.DateTimeFormat('es-MX', { dateStyle: 'long' }).format(new Date());
         const clean = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\x20-\x7E]/g, '');
-        const lines = ['CERTIFICADO DE FINALIZACION', 'Conozcamos Tabasco', `Se reconoce a: ${clean(name.trim())}`, 'Por culminar el recorrido por la tradicion musical', 'de los tamborileros de Tabasco.', `Fecha de finalizacion: ${clean(date)}`];
+        const lines = ['CERTIFICADO DE FINALIZACION', 'Cultura Musical Tabasqueña', `Se reconoce a: ${clean(name.trim())}`, 'Por culminar el recorrido por la tradicion musical', 'de los tamborileros de Tabasco.', `Fecha de finalizacion: ${clean(date)}`];
         const objects = ['1 0 obj<< /Type /Catalog /Pages 2 0 R >>endobj', '2 0 obj<< /Type /Pages /Kids [3 0 R] /Count 1 >>endobj', '3 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources<< /Font<< /F1 4 0 R >> >> /Contents 5 0 R >>endobj', '4 0 obj<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>endobj'];
         const content = ['BT', '/F1 24 Tf', '72 680 Td', `(${clean(lines[0])}) Tj`, '0 -42 Td', '/F1 16 Tf', `(${clean(lines[1])}) Tj`, '0 -70 Td', '/F1 18 Tf', `(${clean(lines[2])}) Tj`, '0 -42 Td', '/F1 14 Tf', `(${clean(lines[3])}) Tj`, '0 -24 Td', `(${clean(lines[4])}) Tj`, '0 -54 Td', `(${clean(lines[5])}) Tj`, 'ET'].join('\n');
         objects.push(`5 0 obj<< /Length ${content.length} >>stream\n${content}\nendstream\nendobj`);

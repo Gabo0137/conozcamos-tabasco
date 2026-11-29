@@ -1,5 +1,5 @@
 /**
- * Conozcamos Tabasco — formulario de evaluación.
+ * Cultura Musical Tabasqueña — formulario de evaluación.
  * Pega este archivo completo en https://script.google.com/
  * y ejecuta crearFormulario.
  * Crea un borrador sin publicar, sin nombres ni recopilación de correos.
@@ -13,7 +13,7 @@ function crearFormulario() {
     const id = propiedades.getProperty(clave);
     const formulario = id
       ? FormApp.openById(id)
-      : FormApp.create('Evaluación de aprendizaje y uso de «Conozcamos Tabasco»', false);
+      : FormApp.create('Evaluación de aprendizaje y uso de «Cultura Musical Tabasqueña»', false);
     if (!id) propiedades.setProperty(clave, formulario.getId());
     if (propiedades.getProperty(clave + '_COMPLETO') === 'true') {
       console.log('El formulario ya existe. Editar: ' + formulario.getEditUrl());
@@ -24,7 +24,7 @@ function crearFormulario() {
       .setCollectEmail(false)
       .setIsQuiz(false)
       .setShuffleQuestions(false)
-      .setConfirmationMessage('¡Gracias! Tus respuestas nos ayudarán a mejorar el aprendizaje, los contenidos y la navegación de Conozcamos Tabasco.');
+      .setConfirmationMessage('¡Gracias! Tus respuestas nos ayudarán a mejorar el aprendizaje, los contenidos y la navegación de Cultura Musical Tabasqueña.');
 
     const preguntas = obtenerPreguntas();
     // Si hubo una interrupción, retoma el mismo borrador.

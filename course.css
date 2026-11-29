@@ -140,10 +140,12 @@ button {
 }
 
 .brand-name {
-    font-size: 1.15rem;
+    font-size: clamp(.92rem, 2.2vw, 1.15rem);
+    line-height: 1.15;
     font-weight: 700;
     color: var(--gray-900);
     letter-spacing: -0.02em;
+    text-align: center;
 }
 
 .nav-links {

@@ -1,4 +1,4 @@
-// ===== Conozcamos Tabasco — Course Page =====
+// ===== Cultura Musical Tabasqueña — Course Page =====
 
 document.addEventListener('DOMContentLoaded', () => {
 

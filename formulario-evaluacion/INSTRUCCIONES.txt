@@ -9,7 +9,7 @@ Script para crear automáticamente las 20 preguntas en tu cuenta.
 3. Haz clic en Nuevo proyecto.
 4. En el archivo Código.gs (o Code.gs), borra el contenido inicial y pega
    el contenido completo de CrearFormulario.gs.
-5. Guarda el proyecto. Puedes llamarlo "Encuesta Conozcamos Tabasco".
+5. Guarda el proyecto. Puedes llamarlo "Encuesta Cultura Musical Tabasqueña".
 6. En el selector de funciones de la parte superior, elige crearFormulario.
 7. Pulsa Ejecutar. Google te pedirá autorizar el acceso a Formularios
    para que el script pueda crear el formulario en tu cuenta.

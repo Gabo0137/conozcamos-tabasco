@@ -1,4 +1,4 @@
-# Conozcamos Tabasco
+# Cultura Musical Tabasqueña
 
 Proyecto web educativo e interactivo sobre los tamborileros y los instrumentos tradicionales de Tabasco. Desarrollado con HTML, CSS y JavaScript, con una paleta de verde, crema y dorado.
 

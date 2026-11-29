@@ -1,4 +1,4 @@
-// ===== Conozcamos Tabasco — Splash App =====
+// ===== Cultura Musical Tabasqueña — Splash App =====
 document.addEventListener('DOMContentLoaded', () => {
     // Generate particles
     createParticles();
