@@ -130,87 +130,60 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const btnExplorar = document.getElementById('btnExplorar');
     const btnIniciarRecorrido = document.getElementById('btnIniciarRecorrido');
-    const avatarContainer = document.querySelector('.hero-avatar-container');
-    const welcomeAvatarBackdrop = document.getElementById('welcomeAvatarBackdrop');
-    const welcomeAudio = new Audio('Bienvenida.mp3');
-    welcomeAudio.preload = 'auto';
-    welcomeAudio.loop = false;
-    welcomeAudio.load();
-    let welcomeStarted = false;
+    const welcomeVideoDialog = document.getElementById('welcomeVideoDialog');
+    const welcomeVideoClose = document.getElementById('welcomeVideoClose');
+    const welcomeYouTubePlayer = document.getElementById('welcomeYouTubePlayer');
+    const welcomeVideoId = 'P5B9WJP7zTg';
+    let welcomePlayer = null;
+    let welcomeApiPromise = null;
 
-    const wait = duration => new Promise(resolve => window.setTimeout(resolve, duration));
-
-    function openAvatarPresentation() {
-        if (!avatarContainer) return Promise.resolve();
-        const rect = avatarContainer.getBoundingClientRect();
-        avatarContainer.style.left = `${rect.left}px`;
-        avatarContainer.style.top = `${rect.top}px`;
-        avatarContainer.style.width = `${rect.width}px`;
-        avatarContainer.style.height = `${rect.height}px`;
-        avatarContainer.style.transform = 'none';
-        document.body.classList.add('welcome-avatar-active');
-        welcomeAvatarBackdrop?.setAttribute('aria-hidden', 'false');
-
-        return new Promise(resolve => {
-            requestAnimationFrame(() => {
-                avatarContainer.style.left = '50%';
-                avatarContainer.style.top = '50%';
-                avatarContainer.style.width = 'min(76vw, 520px)';
-                avatarContainer.style.height = 'min(78vh, 620px)';
-                avatarContainer.style.transform = 'translate(-50%, -50%)';
-                window.setTimeout(resolve, 980);
-            });
+    function loadYouTubeApi() {
+        if (window.YT?.Player) return Promise.resolve();
+        if (welcomeApiPromise) return welcomeApiPromise;
+        welcomeApiPromise = new Promise(resolve => {
+            const previousReady = window.onYouTubeIframeAPIReady;
+            window.onYouTubeIframeAPIReady = () => {
+                previousReady?.();
+                resolve();
+            };
+            const script = document.createElement('script');
+            script.src = 'https://www.youtube.com/iframe_api';
+            script.async = true;
+            document.head.append(script);
         });
+        return welcomeApiPromise;
     }
 
-    async function closeAvatarPresentation() {
-        if (!avatarContainer) return;
-        const original = avatarContainer.dataset.originalRect
-            ? JSON.parse(avatarContainer.dataset.originalRect)
-            : null;
-        if (original) {
-            avatarContainer.style.left = `${original.left}px`;
-            avatarContainer.style.top = `${original.top}px`;
-            avatarContainer.style.width = `${original.width}px`;
-            avatarContainer.style.height = `${original.height}px`;
-            avatarContainer.style.transform = 'none';
-        }
-        await wait(980);
-        document.body.classList.remove('welcome-avatar-active');
-        welcomeAvatarBackdrop?.setAttribute('aria-hidden', 'true');
-        avatarContainer.removeAttribute('style');
-        delete avatarContainer.dataset.originalRect;
-    }
-
-    btnExplorar?.addEventListener('click', async () => {
-        if (welcomeStarted) return;
-        welcomeStarted = true;
-        btnExplorar.hidden = true;
-
-        if (avatarContainer) {
-            const rect = avatarContainer.getBoundingClientRect();
-            avatarContainer.dataset.originalRect = JSON.stringify({
-                left: rect.left, top: rect.top, width: rect.width, height: rect.height
-            });
-        }
-        await openAvatarPresentation();
-
-        welcomeAudio.pause();
-        welcomeAudio.currentTime = 0;
-        const audioFinished = new Promise(resolve => {
-            welcomeAudio.addEventListener('ended', resolve, { once: true });
-            welcomeAudio.addEventListener('error', resolve, { once: true });
-        });
-
-        const animationFinished = typeof window.startAvatarAnimation === 'function'
-            ? window.startAvatarAnimation(25000)
-            : wait(25000);
-        const audioPlayback = welcomeAudio.play().then(() => audioFinished).catch(() => true);
-        await Promise.all([audioPlayback, animationFinished]);
-        await closeAvatarPresentation();
+    function finishWelcomeVideo() {
+        if (welcomeVideoDialog?.open) welcomeVideoDialog.close();
+        document.body.classList.remove('welcome-video-open');
         btnIniciarRecorrido.hidden = false;
         btnIniciarRecorrido.focus();
-    });
+    }
+
+    async function openWelcomeVideo() {
+        btnExplorar.hidden = true;
+        document.body.classList.add('welcome-video-open');
+        if (!welcomeVideoDialog.open) welcomeVideoDialog.showModal();
+        await loadYouTubeApi();
+        if (!welcomePlayer) {
+            welcomePlayer = new YT.Player(welcomeYouTubePlayer, {
+                videoId: welcomeVideoId,
+                playerVars: { autoplay: 1, controls: 1, rel: 0, modestbranding: 1, playsinline: 1 },
+                events: {
+                    onReady: event => event.target.playVideo(),
+                    onStateChange: event => { if (event.data === YT.PlayerState.ENDED) finishWelcomeVideo(); }
+                }
+            });
+        } else {
+            welcomePlayer.loadVideoById(welcomeVideoId);
+        }
+    }
+
+    btnExplorar?.addEventListener('click', () => { void openWelcomeVideo(); });
+    welcomeVideoClose?.addEventListener('click', finishWelcomeVideo);
+    welcomeVideoDialog?.addEventListener('cancel', event => { event.preventDefault(); finishWelcomeVideo(); });
+    welcomeVideoDialog?.addEventListener('close', () => document.body.classList.remove('welcome-video-open'));
 
     btnIniciarRecorrido?.addEventListener('click', event => {
         event.preventDefault();

@@ -21,7 +21,6 @@ button,a,input,select,textarea{max-width:100%}
   .hero-content{display:flex;flex-direction:column;align-items:center}
   .hero-title,.hero-welcome-message{max-width:760px}
   .hero-actions-single{justify-content:center!important}
-  .hero-avatar-container{justify-self:center;width:min(100%,360px)!important}
   .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
   .module-banner{grid-template-columns:minmax(0,1fr) minmax(220px,.72fr);gap:12px;padding:38px 28px 52px}
   .experience{padding-top:24px}
@@ -48,8 +47,6 @@ button,a,input,select,textarea{max-width:100%}
   .hero{min-height:calc(100svh - 70px);padding:48px 0 56px}
   .hero-title{font-size:clamp(2.25rem,10vw,4rem);line-height:1.02}
   .hero-welcome-message{font-size:clamp(1rem,3.6vw,1.25rem);line-height:1.45;margin:18px auto 22px}
-  .hero-avatar-container{height:280px!important;min-height:280px!important}
-  #heroAvatarCanvas{height:280px!important}
   .btn-hero,.btn-module,.btn-check,.btn-continue,.primary{min-height:44px;padding:12px 20px}
   .map-section{padding-top:48px!important;padding-bottom:48px!important}
   .map-section .map-container,.map-section>div:last-child{max-width:100%;overflow:hidden}
@@ -129,8 +126,6 @@ button,a,input,select,textarea{max-width:100%}
   .hero-content{align-items:flex-start}
   .hero-title{font-size:clamp(2rem,7vw,3.4rem)}
   .hero-welcome-message{font-size:1rem;margin:12px 0 16px}
-  .hero-avatar-container{height:230px!important;min-height:230px!important}
-  #heroAvatarCanvas{height:230px!important}
   .module-banner{grid-template-columns:1.2fr .8fr;padding-top:24px;padding-bottom:38px}
   .banner-art{min-height:150px}
   .banner-art img{height:145px}

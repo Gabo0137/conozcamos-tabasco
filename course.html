@@ -13,9 +13,6 @@
         rel="stylesheet">
     <link rel="stylesheet" href="course.css">
     <link rel="stylesheet" href="cultural-design.css">
-    <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-    <script defer src="avatar.js"></script>
 </head>
 
 <body class="welcome-pending">
@@ -52,14 +49,21 @@
                 </div>
             </div>
 
-            <div class="hero-video hero-avatar-container">
-                <canvas id="heroAvatarCanvas" aria-label="Iguanita, guía tridimensional de Conozcamos Tabasco"></canvas>
+            <div class="hero-video hero-welcome-visual" aria-hidden="true">
+                <span>♫</span>
             </div>
         </div>
     </section>
 
-    <!-- Presentación de bienvenida del avatar: conserva el fondo original visible. -->
-    <div class="welcome-avatar-backdrop" id="welcomeAvatarBackdrop" aria-hidden="true"></div>
+    <dialog class="welcome-video-dialog" id="welcomeVideoDialog" aria-labelledby="welcomeVideoTitle">
+        <div class="welcome-video-shell">
+            <button class="welcome-video-close" id="welcomeVideoClose" type="button" aria-label="Cerrar video">×</button>
+            <h2 id="welcomeVideoTitle">Conozcamos Tabasco</h2>
+            <div class="welcome-video-frame">
+                <div id="welcomeYouTubePlayer" aria-label="Video de bienvenida"></div>
+            </div>
+        </div>
+    </dialog>
 
     <!-- ===== Mapa Interactivo de Contenidos ===== -->
     <section class="map-section" id="mapa"

@@ -577,84 +577,48 @@ button {
     animation: heroVideoIn 0.8s ease-out 0.3s both;
 }
 
-.hero-avatar-container {
-    position: relative;
-    width: min(100%, 360px);
-    height: 340px;
-    min-height: 340px;
-    justify-self: center;
-    overflow: hidden;
-    cursor: pointer;
-}
-
-/* Modal visual de bienvenida. El canvas sigue siendo el original: así no se duplica
-   el avatar ni se altera su animación, únicamente cambia su presentación. */
-.welcome-avatar-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 1100;
-    background: rgba(0, 0, 0, 0.42);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.8s ease;
-}
-
-body.welcome-avatar-active .welcome-avatar-backdrop {
-    opacity: 1;
-    pointer-events: auto;
-}
-
-body.welcome-avatar-active .hero-avatar-container {
-    position: fixed;
-    z-index: 1101;
-    overflow: visible;
-    max-width: none;
-    cursor: default;
-    animation: none;
-    transition: left 0.95s cubic-bezier(.2,.75,.25,1),
-        top 0.95s cubic-bezier(.2,.75,.25,1),
-        width 0.95s cubic-bezier(.2,.75,.25,1),
-        height 0.95s cubic-bezier(.2,.75,.25,1),
-        transform 0.95s cubic-bezier(.2,.75,.25,1);
-}
-
-body.welcome-avatar-active .hero-avatar-container::before {
-    display: none;
-}
-
-body.welcome-avatar-active #heroAvatarCanvas {
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    margin: 0;
-}
-
-@media (max-width: 700px) {
-    body.welcome-avatar-active .hero-avatar-container {
-        width: min(76vw, 520px);
-        height: min(78vh, 620px);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .welcome-avatar-backdrop,
-    body.welcome-avatar-active .hero-avatar-container { transition: none; }
-}
-
 .hero-actions-single { justify-content: flex-start; }
 
-#heroAvatarCanvas {
-    display: block;
-    width: 100%;
+.hero-welcome-visual {
+    display: grid;
+    width: min(100%, 360px);
     height: 340px;
-    max-width: 320px;
-    margin: 0 auto;
-    outline: none;
+    min-height: 260px;
+    place-items: center;
+    justify-self: center;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(218,241,222,.28), rgba(7,72,63,.04) 68%, transparent 70%);
+    color: #f2c557;
+    font-size: clamp(7rem, 15vw, 11rem);
+    line-height: 1;
+    text-shadow: 0 12px 30px rgba(3,31,29,.28);
 }
 
+.welcome-video-dialog {
+    width: min(92vw, 960px);
+    max-width: 960px;
+    padding: 0;
+    border: 0;
+    border-radius: 24px;
+    background: #063c36;
+    color: #fff9e8;
+    box-shadow: 0 24px 80px rgba(0,0,0,.5);
+}
+
+.welcome-video-dialog::backdrop { background: rgba(0,0,0,.58); }
+.welcome-video-shell { position: relative; padding: clamp(18px,3vw,34px); }
+.welcome-video-shell h2 { margin: 0 0 16px; color: #daf1de; text-align: center; font-size: clamp(1.2rem,2.8vw,2rem); }
+.welcome-video-frame { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px; background: #031f1d; }
+.welcome-video-frame > div,.welcome-video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.welcome-video-close { position: absolute; top: 10px; right: 12px; z-index: 2; width: 42px; min-height: 42px; padding: 0; border: 2px solid #f2c557; border-radius: 50%; background: #07594f; color: #fff9e8; font-size: 1.6rem; line-height: 1; }
+.welcome-video-close:hover,.welcome-video-close:focus-visible { background: #f2c557; color: #075044; }
+body.welcome-video-open { overflow: hidden; }
+
 @media (max-width: 700px) {
-    .hero-avatar-container { width: min(100%, 300px); height: 280px; min-height: 280px; }
-    #heroAvatarCanvas { height: 280px; }
+    .hero-welcome-visual { width: min(100%, 280px); height: 220px; min-height: 220px; font-size: 7rem; }
+    .welcome-video-dialog { width: calc(100vw - 24px); border-radius: 18px; }
+    .welcome-video-shell { padding: 18px 12px 12px; }
+    .welcome-video-shell h2 { padding-inline: 38px; }
 }
 
 @keyframes heroVideoIn {
@@ -1405,7 +1369,6 @@ body.welcome-avatar-active #heroAvatarCanvas {
 .map-section .pin-label{opacity:1;transform:none;white-space:normal;max-width:185px;text-align:center;line-height:1.3}
 .map-section .pin-pulse{display:none}
 .map-section{background-attachment:scroll!important}
-#closeWelcomeVideo{position:absolute;right:12px;top:12px;z-index:2;background:#fff;color:#173f31;border:0;border-radius:10px;padding:12px 16px;min-height:44px;cursor:pointer}
 @media(max-width:700px){
  .nav-container{padding:0 16px;gap:8px}
  .nav-brand{gap:7px;min-width:0}
