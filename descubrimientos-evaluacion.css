@@ -80,3 +80,53 @@ body.course-welcome-pending .discovery-evaluation,body.course-welcome-pending .d
 @media(max-width:760px){body[data-module="descubrimientos"]{overflow:hidden}body[data-module="descubrimientos"] .experience{height:calc(100svh - 77px)}.discovery-final-copy h1{color:#fff4dc !important}}
 @media(max-width:760px){.discovery-progress-track{left:calc(30px + (100% - 60px) / 14);right:calc(30px + (100% - 60px) / 14)}}
 @media(max-width:760px){.discovery-stage-wrap{padding:8px 40px}.discovery-eval-footer{position:static;right:auto;bottom:auto;left:auto;gap:8px;padding:4px 10px 0}.discovery-eval-footer:has(#discoveryAttemptStatus:empty){justify-content:center}}
+
+/* Distribución final uniforme para las siete actividades. */
+body[data-module="descubrimientos"] .header-inner { padding-top: 8px; padding-bottom: 8px; }
+body[data-module="descubrimientos"] .back svg { width: 36px; height: 36px; }
+body[data-module="descubrimientos"] .discovery-evaluation { grid-template-rows: 72px minmax(0,1fr); }
+.discovery-progress { height: 72px; padding-top: 12px; padding-bottom: 7px; }
+.discovery-progress ol { align-items: start; }
+.discovery-progress li { gap: 4px; }
+.discovery-progress li span { width: 30px; height: 30px; }
+.discovery-progress-track { top: 27px; z-index: 0; }
+.discovery-stage-wrap { padding: 10px clamp(58px,8vw,128px); }
+.discovery-stages { width: min(100%, 1180px); }
+.discovery-stage { display: grid; grid-template-rows: auto auto minmax(0,1fr) auto; justify-items: center; justify-content: stretch; gap: clamp(9px,1.5vh,16px); padding: clamp(22px,3.5vh,36px) clamp(24px,3vw,44px) 14px; }
+.discovery-stage > h2, .discovery-stage > p { width: 100%; }
+.discovery-stage > :not(h2):not(p):not(.discovery-eval-footer) { align-self: center; }
+.discovery-stage > .discovery-eval-footer { align-self: end; margin-top: 0; }
+.discovery-stage h2 { font-size: clamp(1.55rem,2.8vw,2.3rem); }
+.discovery-stage > p:not(.discovery-kicker) { max-width: 920px; font-size: clamp(.9rem,1.25vw,1.08rem); }
+.discovery-eval-footer { min-height: 50px; padding-top: 9px; }
+.discovery-check { min-width: 156px; }
+.visual-options { width: min(100%, 960px); gap: 16px; }
+.visual-options button { min-height: 176px; }
+.visual-options img, .visual-pair img { height: 126px; }
+.visual-options span { padding: 11px 12px; }
+.choice-list, .sequence-options { width: min(100%, 900px); gap: 12px; }
+.choice-list button, .sequence-options button { min-height: 56px; padding: 12px 18px; }
+.materials-board { width: min(100%, 980px); gap: 24px; }
+.material-chip { min-height: 52px; color: #123f38; background: #daf1de; }
+.material-target { min-height: 154px; padding: 10px; }
+.material-target img { height: 86px; }
+.material-target strong { color: #123f38; }
+.eval-flute-status { color: #daf1de; }
+.rhythm-evaluation img { width: 260px; height: 168px; }
+.rhythm-hands { gap: 16px; }
+.rhythm-hands button { min-width: 112px; }
+.visual-options button.is-selected, .choice-list button.is-selected, .sequence-options button.is-selected, .material-chip.is-selected { color: #123f38; }
+.visual-options button.is-correct, .choice-list button.is-correct, .sequence-options button.is-correct { color: #123f38; }
+@media(max-width:760px){
+    body[data-module="descubrimientos"] .discovery-evaluation { grid-template-rows: 64px minmax(0,1fr); }
+    .discovery-progress { height: 64px; padding-top: 9px; }
+    .discovery-progress-track { top: 23px; }
+    .discovery-stage-wrap { padding: 8px 40px; }
+    .discovery-stage { padding: 18px 14px 10px; gap: 8px; }
+    .visual-options button { min-height: 100px; }
+    .visual-options img, .visual-pair img { height: 68px; }
+    .materials-board { gap: 10px; }
+    .material-target { min-height: 120px; }
+    .material-target img { height: 62px; }
+    .rhythm-evaluation img { width: 210px; height: 126px; }
+}
