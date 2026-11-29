@@ -74,6 +74,17 @@ body.course-welcome-pending .discovery-evaluation,body.course-welcome-pending .d
 .rhythm-evaluation img { width: 240px; height: 150px; }
 .rhythm-counter { order: 1; }.rhythm-hands { order: 2; justify-content: center; }.rhythm-retry { order: 3; padding: 8px 22px; border: 1px solid #f2c557; border-radius: 999px; background: rgba(242,197,87,.16); color: #f2c557; font-weight: 800; }
 .rhythm-evaluation.is-correct { outline: 2px solid #72d39b; outline-offset: 8px; border-radius: 16px; }.rhythm-evaluation.is-incorrect { outline: 2px solid #e98678; outline-offset: 8px; border-radius: 16px; }
+.discovery-stage[data-eval-stage="5"] { grid-template-rows: auto auto minmax(0,1fr) auto; background: #daf1de; color: #123d35; }
+.discovery-stage[data-eval-stage="5"] h2, .discovery-stage[data-eval-stage="5"] > p:not(.discovery-kicker), .discovery-stage[data-eval-stage="5"] .rhythm-counter { color: #123d35; }
+.discovery-stage[data-eval-stage="5"] .rhythm-evaluation { display: grid; width: min(100%, 820px); grid-template-columns: minmax(220px, .9fr) minmax(280px, 1.1fr); grid-template-rows: 1fr auto; align-items: center; justify-content: center; gap: 18px 30px; }
+.discovery-stage[data-eval-stage="5"] .rhythm-evaluation img { grid-row: 1 / span 2; grid-column: 1; width: 100%; height: min(30vh, 220px); }
+.discovery-stage[data-eval-stage="5"] .rhythm-counter, .discovery-stage[data-eval-stage="5"] .rhythm-hands { grid-column: 2; }
+.discovery-stage[data-eval-stage="5"] .rhythm-counter { align-self: end; }
+.discovery-stage[data-eval-stage="5"] .rhythm-hands { align-self: start; }
+.discovery-stage[data-eval-stage="5"] .rhythm-hands button { background: #07594f; color: #daf1de; }
+.discovery-stage[data-eval-stage="5"] .discovery-eval-footer { color: #123d35; }
+.rhythm-retry { display: none; min-width: 132px; padding: 8px 18px; border: 2px solid #f2c557; border-radius: 999px; background: transparent; color: #f2c557; font-weight: 800; }
+.discovery-stage[data-eval-stage="5"] .rhythm-retry { display: inline-flex; }
 .discovery-final-copy h1 { color: #fff4dc !important; }
 .discovery-final-art img { max-height: 520px; }
 @media(max-width:760px){.discovery-progress ol{grid-template-columns:repeat(7,minmax(0,1fr))}.discovery-progress li small{font-size:.38rem}.visual-pair img{height:70px}.sequence-options{grid-template-columns:1fr}.eval-hole-label{font-size:.52rem; left:calc(100% + 7px)}.label-fa{left:auto;right:calc(100% + 7px)}.rhythm-evaluation{width:100%}}
@@ -129,4 +140,6 @@ body[data-module="descubrimientos"] .discovery-evaluation { grid-template-rows: 
     .material-target { min-height: 120px; }
     .material-target img { height: 62px; }
     .rhythm-evaluation img { width: 210px; height: 126px; }
+    .discovery-stage[data-eval-stage="5"] .rhythm-evaluation { display: flex; width: min(100%, 420px); flex-direction: column; gap: 8px; }
+    .discovery-stage[data-eval-stage="5"] .rhythm-evaluation img { width: 190px; height: 112px; }
 }
