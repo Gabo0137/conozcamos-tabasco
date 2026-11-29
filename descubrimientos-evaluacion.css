@@ -152,3 +152,19 @@ body[data-module="descubrimientos"] .discovery-evaluation { grid-template-rows: 
 .discovery-eval-footer .discovery-check { width: 156px; min-width: 156px; justify-self: end; }
 .discovery-eval-footer .rhythm-retry { width: 132px; min-width: 132px; justify-self: end; }
 @media(max-width:760px){.discovery-eval-footer{grid-template-columns:minmax(0,1fr) auto auto;gap:6px}.discovery-eval-footer #discoveryAttemptStatus{font-size:.66rem}.discovery-eval-footer .discovery-check{width:118px;min-width:118px}.discovery-eval-footer .rhythm-retry{width:102px;min-width:102px;padding:7px 8px;font-size:.7rem}}
+
+/* Distribución y estados de la actividad Notas musicales. */
+.discovery-stage[data-eval-stage="3"] .flute-evaluation { display: grid; width: min(100%, 820px); grid-template-columns: minmax(250px, .95fr) minmax(220px, .8fr); align-items: center; justify-content: center; gap: 20px 42px; }
+.discovery-stage[data-eval-stage="3"] .eval-flute-area { grid-column: 1; grid-row: 1; align-items: center; gap: 10px; }
+.discovery-stage[data-eval-stage="3"] .eval-flute-area > strong { display: inline-flex; min-width: 190px; justify-content: center; padding: 8px 16px; border: 2px solid #f2c557; border-radius: 12px; background: rgba(242,197,87,.28); color: #123d35; font-size: clamp(.9rem,1.3vw,1.08rem); }
+.discovery-stage[data-eval-stage="3"] .eval-flute-status { grid-column: 2; grid-row: 1; align-self: center; color: #123d35; }
+.discovery-stage[data-eval-stage="3"] .eval-flute-status > span, .discovery-stage[data-eval-stage="3"] .eval-flute-status > small { color: #123d35; }
+.discovery-stage[data-eval-stage="3"] .eval-hole-label { color: #123d35; pointer-events: auto; cursor: pointer; }
+.discovery-stage[data-eval-stage="3"] .eval-hole-label:focus-visible { outline: 2px solid #f2c557; outline-offset: 3px; border-radius: 4px; }
+.discovery-stage[data-eval-stage="3"] .eval-tube button { background: #123d35; border-color: #123d35; box-shadow: 0 1px 0 rgba(0,0,0,.18); cursor: pointer; }
+.discovery-stage[data-eval-stage="3"] .eval-tube button.is-covered { background: #f4c453; border: 3px solid #fff0a8; box-shadow: 0 0 0 2px #c99c25, 0 0 10px rgba(244,196,83,.55); }
+.flute-legend { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 12px; color: #123d35; font-size: .76rem; font-weight: 600; }
+.flute-legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.flute-legend i { display: inline-block; width: 15px; height: 15px; border-radius: 50%; background: #123d35; }
+.flute-legend .legend-covered { background: #f4c453; border: 2px solid #c99c25; }
+@media(max-width:760px){.discovery-stage[data-eval-stage="3"] .flute-evaluation{grid-template-columns:1fr;gap:10px}.discovery-stage[data-eval-stage="3"] .eval-flute-area,.discovery-stage[data-eval-stage="3"] .eval-flute-status{grid-column:1}.discovery-stage[data-eval-stage="3"] .eval-flute-status{grid-row:2;text-align:center}.flute-legend{justify-content:center}.discovery-stage[data-eval-stage="3"] .eval-flute{transform:scale(.86);transform-origin:top center;margin-bottom:-34px}}

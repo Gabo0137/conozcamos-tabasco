@@ -223,6 +223,12 @@ document.addEventListener('DOMContentLoaded', () => {
         next.disabled = false;
     }));
 
+    document.querySelectorAll('.eval-hole-label').forEach(label => {
+        const toggleHole = () => document.querySelector(`.eval-tube button[data-hole="${label.dataset.hole}"]`)?.click();
+        label.addEventListener('click', toggleHole);
+        label.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggleHole(); } });
+    });
+
     document.querySelectorAll('[data-rhythm-hand]').forEach(button => button.addEventListener('click', () => {
         if (!rhythmAttemptOpen) { records[current].attempts += 1; rhythmAttemptOpen = true; }
         const hand = button.dataset.rhythmHand;
