@@ -157,7 +157,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (welcomePlayer?.stopVideo) welcomePlayer.stopVideo();
         if (welcomeVideoDialog?.open) welcomeVideoDialog.close();
         document.body.classList.remove('welcome-video-open');
-        void enterRoute();
+        btnIniciarRecorrido.hidden = false;
+        btnIniciarRecorrido.focus();
     }
 
     async function openWelcomeVideo() {
